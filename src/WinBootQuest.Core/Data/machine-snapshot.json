@@ -1,0 +1,2411 @@
+{
+  "CapturedAt": "2026-10-10T01:25:12.0753918+09:00",
+  "Note": "\u4F5C\u8005\u306E PC (Intel N95 / Windows 11) \u3067 2026-10-10 \u306B\u53D6\u3063\u305F\u63A7\u3048\u3002\u6A5F\u5668\u306E\u8B58\u5225\u5B50\u306E\u672B\u5C3E\u306F\u4F0F\u305B\u3066\u3042\u308B",
+  "Values": {
+    "fw.type": "UEFI",
+    "bios.vendor": "American Megatrends International, LLC.",
+    "bios.version": "5.27",
+    "bios.date": "2023-06-05 09:00:00.000",
+    "smbios": "3.5",
+    "board": "Default string Default string",
+    "hypervisor": "True",
+    "cpu.name": "Intel(R) N95",
+    "cpu.cores": "4",
+    "cpu.threads": "4",
+    "cpu.mhz": "1700",
+    "cpu.l2": "2048",
+    "cpu.l3": "6144",
+    "mem.modules": "16GB@2667MT/s:Controller0-ChannelA-DIMM0",
+    "mem.total": "16162",
+    "disks": "KOWIN KAE2000A512NS87|IDE|477",
+    "disk.style": "0:GPT:SATA",
+    "partitions": "0-1:System:100MB:\u0000;0-2:Reserved:16MB:\u0000;0-3:Basic:487268MB:C;0-4:Recovery:999MB:\u0000",
+    "volumes": "C:NTFS:476GB:62GB",
+    "os.caption": "Microsoft Windows 11 Pro",
+    "os.build": "26300.9457",
+    "os.display": "26H2",
+    "os.boot": "2026-10-09 23:56:10.500",
+    "os.procs": "226",
+    "hiberboot": "1",
+    "secureboot": "0",
+    "vbs.status": "2",
+    "vbs.running": "2",
+    "kb.30": "ResetEndStart=40;LoadOSImageStart=6311;StartOSImageStart=6349;ExitBootServicesEntry=7675;ExitBootServicesExit=7676",
+    "kb.30.time": "2026-10-09 23:56:11.098",
+    "kb.27": "BootType=0;LoadOptions= FLIGHTSIGNING  NOEXECUTE=OPTIN  HYPERVISORLAUNCHTYPE=AUTO  FVEBOOT=2666496  NOVGA",
+    "kb.27.time": "2026-10-09 23:56:11.088",
+    "kb.32": "BitlockerUserInputTime=0",
+    "kb.32.time": "2026-10-09 23:56:11.087",
+    "kb.18": "EntryCount=1",
+    "kb.18.time": "2026-10-09 23:56:11.087",
+    "kb.20": "LastShutdownGood=true;LastBootGood=true;LastBootId=306;BootStatusPolicy=2",
+    "kb.20.time": "2026-10-09 23:56:11.087",
+    "kb.153": "Status=0;EnableDisableReason=100;VsmPolicy=643",
+    "kb.153.time": "2026-10-09 23:56:11.087",
+    "kg.12": "MajorVersion=10;MinorVersion=0;BuildVersion=26100;QfeVersion=9457;ServiceVersion=0;BootMode=0;StartTime=2026-10-09T14:56:10.5000000Z",
+    "kg.12.time": "2026-10-09 23:56:11.086",
+    "ev.6005": "2026-10-09 23:56:21.869",
+    "procs": "136,4,Registry,0,2026-10-09 23:56:10.531;4,0,System,0,2026-10-09 23:56:13.027;572,4,smss.exe,0,2026-10-09 23:56:13.075;840,736,csrss.exe,0,2026-10-09 23:56:19.448;928,736,wininit.exe,0,2026-10-09 23:56:19.876;936,920,csrss.exe,1,2026-10-09 23:56:19.879;996,920,winlogon.exe,1,2026-10-09 23:56:19.929;716,928,services.exe,0,2026-10-09 23:56:20.034;816,928,LsaIso.exe,0,2026-10-09 23:56:20.098;740,928,lsass.exe,0,2026-10-09 23:56:20.105;1160,928,fontdrvhost.exe,0,2026-10-09 23:56:20.842;1168,996,fontdrvhost.exe,1,2026-10-09 23:56:20.842;1396,996,dwm.exe,1,2026-10-09 23:56:21.223;7576,7532,explorer.exe,1,2026-10-09 23:56:37.779;7884,716,sqlservr.exe,0,2026-10-09 23:59:14.072;9416,716,sqlbrowser.exe,0,2026-10-09 23:59:17.066",
+    "svchost": "79",
+    "svc.modes": "Manual:199 Disabled:12 Auto:89 Unknown:2",
+    "svc.delayed": "23",
+    "svc.running": "110",
+    "drv.modes": "Manual:325 Boot:48 System:32 Auto:21 Disabled:9",
+    "drv.running": "170",
+    "drv.boot": "ACPI acpiex amdwps CLFS CNG disk DXGKrnl EhStorClass FileInfo FltMgr fse fvevol intelpep IntelPMT iorate KSecDD KSecPkg lxss mountmgr msisadrv MsSecCore Mup NDIS nvmedisk partmgr pci pcw pdc PRM rdyboost spaceport storahci Tcpip vdrvroot VMSNPXY VmsProxy volmgr volmgrx volsnap volume Wdf01000 WdFilter WFPLWFS WindowsTrustedRT WindowsTrustedRTProxy Wof",
+    "pnp.total": "127",
+    "pnp.problem": "0",
+    "pnp.classes": "System:52 Net:14 HIDClass:7 SoftwareDevice:6 Volume:4 SoftwareComponent:4 USB:4 Firmware:4 PrintQueue:4 Processor:4 MEDIA:3 AudioEndpoint:3 Computer:2 Monitor:2",
+    "pnp.enums": "ACPI:31 SWD:27 ROOT:19 PCI:15 USB:9 STORAGE:6 HID:5 UEFI:4 HDAUDIO:2 ACPI_HAL:2",
+    "pci": "LPC/eSPI - 5482|VEN_8086\u0026DEV_5482\u0026SUBSYS_72708086\u0026REV_00|msisadrv; PCI Express Root Port #7 - 54BE|VEN_8086\u0026DEV_54BE\u0026SUBSYS_72708086\u0026REV_00|pci;Intel(R) Management Engine Interface #1|VEN_8086\u0026DEV_54E0\u0026SUBSYS_72708086\u0026REV_00|MEIx64;Realtek 8821CE Wireless LAN 802.11ac PCI-E NIC|VEN_10EC\u0026DEV_C821\u0026SUBSYS_C82110EC\u0026REV_00|RTWlanE;High Definition Audio Controller|VEN_8086\u0026DEV_54C8\u0026SUBSYS_72708086\u0026REV_00|HDAudBus; SMBus - 54A3|VEN_8086\u0026DEV_54A3\u0026SUBSYS_72708086\u0026REV_00|;Standard SATA AHCI Controller|VEN_8086\u0026DEV_54D3\u0026SUBSYS_72708086\u0026REV_00|storahci;PCI standard host CPU bridge|VEN_8086\u0026DEV_4618\u0026SUBSYS_72708086\u0026REV_00|;Intel(R) UHD Graphics|VEN_8086\u0026DEV_46D2\u0026SUBSYS_72708086\u0026REV_00|igfxn;Intel(R) USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)|VEN_8086\u0026DEV_54ED\u0026SUBSYS_72708086\u0026REV_00|USBXHCI;Intel SD Host Controller|VEN_8086\u0026DEV_54C4\u0026SUBSYS_72708086\u0026REV_00|sdbus; PCI Express Root Port #9 - 54B0|VEN_8086\u0026DEV_54B0\u0026SUBSYS_72708086\u0026REV_00|pci;Realtek PCIe GbE Family Controller|VEN_10EC\u0026DEV_8168\u0026SUBSYS_012310EC\u0026REV_15|rt640x64; Shared SRAM - 54EF|VEN_8086\u0026DEV_54EF\u0026SUBSYS_72708086\u0026REV_00|; SPI (flash) Controller - 54A4|VEN_8086\u0026DEV_54A4\u0026SUBSYS_72708086\u0026REV_00|",
+    "net": "\u30A4\u30FC\u30B5\u30CD\u30C3\u30C8|Realtek PCIe GbE Family Controller|1 Gbps|Up;Wi-Fi|Realtek 8821CE Wireless LAN 802.11ac PCI-E NIC|0 bps|Disconnected",
+    "listen": "jhi_service:49670;lsass:49664;msdtc:49671;services:65014;spoolsv:49669;sqlservr:60388;svchost:135;svchost:49666;svchost:49667;svchost:5040;System:139/445/5985/8082/47001;wininit:49665;wslrelay:80/3000/5432/5433/8080/10050/10051",
+    "sql.services": "MSSQL$SQLEXPRESS|Running|Auto|True|7884;SQLAgent$SQLEXPRESS|Stopped|Disabled|False|0;SQLBrowser|Running|Auto|True|9416;SQLServerReportingServices|Running|Auto|False|4928;SQLTELEMETRY$SQLEXPRESS|Running|Auto|True|8348;SQLWriter|Running|Auto|False|3588",
+    "sql.listen": ":::60388 0.0.0.0:60388",
+    "sql.udp": ":::1434:sqlbrowser 0.0.0.0:1434:sqlbrowser",
+    "sql.query": "2026-10-09 23:59:14.703;16.0.1200.5;Express Edition (64-bit);2026-10-09 23:59:16.620;Shared memory/NTLM;33",
+    "dotnet": "Microsoft.AspNetCore.App 8.0.31;Microsoft.AspNetCore.App 10.0.11;Microsoft.AspNetCore.App 10.0.12;Microsoft.NETCore.App 8.0.31;Microsoft.NETCore.App 10.0.11;Microsoft.NETCore.App 10.0.12;Microsoft.WindowsDesktop.App 8.0.31;Microsoft.WindowsDesktop.App 10.0.11;Microsoft.WindowsDesktop.App 10.0.12",
+    "end": "ok",
+    "native.fw": "UEFI"
+  },
+  "Tree": [
+    {
+      "Id": "HTREE\\ROOT\\0",
+      "Name": "",
+      "Service": "",
+      "Class": "",
+      "Depth": 0,
+      "Parent": -1,
+      "Problem": 0,
+      "Enumerator": "HTREE"
+    },
+    {
+      "Id": "ROOT\\VOLMGR\\0000",
+      "Name": "\u30DC\u30EA\u30E5\u30FC\u30E0 \u30DE\u30CD\u30FC\u30B8\u30E3\u30FC",
+      "Service": "volmgr",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "STORAGE\\VOLUME\\{2F9B50DF-17D1-1223-8988-806E6F6E6963}#0000000000100000",
+      "Name": "\u30DC\u30EA\u30E5\u30FC\u30E0",
+      "Service": "volume",
+      "Class": "Volume",
+      "Depth": 2,
+      "Parent": 1,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "STORAGE\\VOLUME\\{2F9B50DF-17D1-1223-8988-806E6F6E6963}#0000000006500000",
+      "Name": "\u30DC\u30EA\u30E5\u30FC\u30E0",
+      "Service": "volume",
+      "Class": "Volume",
+      "Depth": 2,
+      "Parent": 1,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "STORAGE\\VOLUME\\{2F9B50DF-17D1-1223-8988-806E6F6E6963}#0000000007500000",
+      "Name": "\u30DC\u30EA\u30E5\u30FC\u30E0",
+      "Service": "volume",
+      "Class": "Volume",
+      "Depth": 2,
+      "Parent": 1,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "STORAGE\\VOLUMESNAPSHOT\\HARDDISKVOLUMESNAPSHOT1",
+      "Name": "\u6C4E\u7528\u30DC\u30EA\u30E5\u30FC\u30E0 \u30B7\u30E3\u30C9\u30A6 \u30B3\u30D4\u30FC",
+      "Service": "",
+      "Class": "VolumeSnapshot",
+      "Depth": 3,
+      "Parent": 4,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "STORAGE\\VOLUMESNAPSHOT\\HARDDISKVOLUMESNAPSHOT2",
+      "Name": "\u6C4E\u7528\u30DC\u30EA\u30E5\u30FC\u30E0 \u30B7\u30E3\u30C9\u30A6 \u30B3\u30D4\u30FC",
+      "Service": "",
+      "Class": "VolumeSnapshot",
+      "Depth": 3,
+      "Parent": 4,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "STORAGE\\VOLUME\\{2F9B50DF-17D1-1223-8988-806E6F6E6963}#00000076FDB00000",
+      "Name": "\u30DC\u30EA\u30E5\u30FC\u30E0",
+      "Service": "volume",
+      "Class": "Volume",
+      "Depth": 2,
+      "Parent": 1,
+      "Problem": 0,
+      "Enumerator": "STORAGE"
+    },
+    {
+      "Id": "ROOT\\VMBUS\\0000",
+      "Name": "Microsoft Hyper-V Virtual Machine Bus Provider",
+      "Service": "vmbusr",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\BASICDISPLAY\\0000",
+      "Name": "Microsoft \u57FA\u672C\u30C7\u30A3\u30B9\u30D7\u30EC\u30A4 \u30C9\u30E9\u30A4\u30D0\u30FC",
+      "Service": "BasicDisplay",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\HVSERVICE\\0000",
+      "Name": "Microsoft \u30CF\u30A4\u30D1\u30FC\u30D0\u30A4\u30B6\u30FC \u30B5\u30FC\u30D3\u30B9",
+      "Service": "hvservice",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\VID\\0000",
+      "Name": "Microsoft Hyper-V \u4EEE\u60F3\u5316\u30A4\u30F3\u30D5\u30E9\u30B9\u30C8\u30E9\u30AF\u30C1\u30E3 \u30C9\u30E9\u30A4\u30D0\u30FC",
+      "Service": "Vid",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\COMPOSITEBUS\\0000",
+      "Name": "\u8907\u5408\u30D0\u30B9\u5217\u6319\u5B50",
+      "Service": "CompositeBus",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\VDRVROOT\\0000",
+      "Name": "Microsoft \u4EEE\u60F3\u30C9\u30E9\u30A4\u30D6\u5217\u6319\u5B50",
+      "Service": "vdrvroot",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "{8E7BD593-6E6C-4C52-86A6-77175494DD8E}\\MSVHDHBA\\(\u7701\u7565)",
+      "Name": "Microsoft VHD \u30EB\u30FC\u30D7\u30D0\u30C3\u30AF \u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "vhdmp",
+      "Class": "SCSIAdapter",
+      "Depth": 2,
+      "Parent": 13,
+      "Problem": 0,
+      "Enumerator": "{8E7BD593-6E6C-4C52-86A6-77175494DD8E}"
+    },
+    {
+      "Id": "ROOT\\SPACEPORT\\0000",
+      "Name": "Microsoft \u8A18\u61B6\u57DF\u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "spaceport",
+      "Class": "SCSIAdapter",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\KDNIC\\0000",
+      "Name": "Microsoft Kernel Debug Network Adapter",
+      "Service": "kdnic",
+      "Class": "Net",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\UMBUS\\0000",
+      "Name": "UMBus Root Bus Enumerator",
+      "Service": "umbus",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\ACPI_HAL\\0000",
+      "Name": "ACPI x64 \u30D9\u30FC\u30B9 PC",
+      "Service": "\\Driver\\ACPI_HAL",
+      "Class": "Computer",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ACPI_HAL\\PNP0C08\\0",
+      "Name": "Microsoft ACPI-Compliant System",
+      "Service": "ACPI",
+      "Class": "System",
+      "Depth": 2,
+      "Parent": 18,
+      "Problem": 0,
+      "Enumerator": "ACPI_HAL"
+    },
+    {
+      "Id": "ACPI\\PNP0A08\\0",
+      "Name": "PCI Express \u30EB\u30FC\u30C8 \u30B3\u30F3\u30D7\u30EC\u30C3\u30AF\u30B9",
+      "Service": "pci",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_4618\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "PCI \u6A19\u6E96\u30DB\u30B9\u30C8 CPU \u30D6\u30EA\u30C3\u30B8",
+      "Service": "",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_46D2\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "Intel(R) UHD Graphics",
+      "Service": "igfxn",
+      "Class": "Display",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "SWD\\DRIVERENUM\\IGS\u00264\u0026347C5605\u00260",
+      "Name": "Intel(R) Graphics Software",
+      "Service": "",
+      "Class": "SoftwareComponent",
+      "Depth": 5,
+      "Parent": 22,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "DISPLAY\\GSM5ABA\\4\u0026347C5605\u00260\u0026UID48",
+      "Name": "LG FULLHD(Digital)",
+      "Service": "monitor",
+      "Class": "Monitor",
+      "Depth": 5,
+      "Parent": 22,
+      "Problem": 0,
+      "Enumerator": "DISPLAY"
+    },
+    {
+      "Id": "DISPLAY\\XEC1741\\4\u0026347C5605\u00260\u0026UID4145",
+      "Name": "Generic Monitor (MF24X3C)",
+      "Service": "monitor",
+      "Class": "Monitor",
+      "Depth": 5,
+      "Parent": 22,
+      "Problem": 0,
+      "Enumerator": "DISPLAY"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54ED\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "Intel(R) USB 3.10 eXtensible Host Controller - 1.20 (Microsoft)",
+      "Service": "USBXHCI",
+      "Class": "USB",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "USB\\ROOT_HUB30\\(\u7701\u7565)",
+      "Name": "USB \u30EB\u30FC\u30C8 \u30CF\u30D6 (USB 3.0)",
+      "Service": "USBHUB3",
+      "Class": "USB",
+      "Depth": 5,
+      "Parent": 26,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "USB\\VID_1A2C\u0026PID_4324\\(\u7701\u7565)",
+      "Name": "USB Composite Device",
+      "Service": "usbccgp",
+      "Class": "USB",
+      "Depth": 6,
+      "Parent": 27,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "USB\\VID_1A2C\u0026PID_4324\u0026MI_00\\(\u7701\u7565)",
+      "Name": "USB \u5165\u529B\u30C7\u30D0\u30A4\u30B9",
+      "Service": "HidUsb",
+      "Class": "HIDClass",
+      "Depth": 7,
+      "Parent": 28,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "HID\\VID_1A2C\u0026PID_4324\u0026MI_00\\(\u7701\u7565)",
+      "Name": "HID \u30AD\u30FC\u30DC\u30FC\u30C9 \u30C7\u30D0\u30A4\u30B9",
+      "Service": "kbdhid",
+      "Class": "Keyboard",
+      "Depth": 8,
+      "Parent": 29,
+      "Problem": 0,
+      "Enumerator": "HID"
+    },
+    {
+      "Id": "USB\\VID_1A2C\u0026PID_4324\u0026MI_01\\(\u7701\u7565)",
+      "Name": "USB \u5165\u529B\u30C7\u30D0\u30A4\u30B9",
+      "Service": "HidUsb",
+      "Class": "HIDClass",
+      "Depth": 7,
+      "Parent": 28,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "HID\\VID_1A2C\u0026PID_4324\u0026MI_01\u0026COL01\\(\u7701\u7565)",
+      "Name": "HID \u6E96\u62E0\u30B3\u30F3\u30B7\u30E5\u30FC\u30DE\u30FC\u5236\u5FA1\u30C7\u30D0\u30A4\u30B9",
+      "Service": "",
+      "Class": "HIDClass",
+      "Depth": 8,
+      "Parent": 31,
+      "Problem": 0,
+      "Enumerator": "HID"
+    },
+    {
+      "Id": "HID\\VID_1A2C\u0026PID_4324\u0026MI_01\u0026COL02\\(\u7701\u7565)",
+      "Name": "HID \u6E96\u62E0\u30B7\u30B9\u30C6\u30E0 \u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "",
+      "Class": "HIDClass",
+      "Depth": 8,
+      "Parent": 31,
+      "Problem": 0,
+      "Enumerator": "HID"
+    },
+    {
+      "Id": "USB\\VID_30FA\u0026PID_0300\\(\u7701\u7565)",
+      "Name": "USB \u5165\u529B\u30C7\u30D0\u30A4\u30B9",
+      "Service": "HidUsb",
+      "Class": "HIDClass",
+      "Depth": 6,
+      "Parent": 27,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "HID\\VID_30FA\u0026PID_0300\\(\u7701\u7565)",
+      "Name": "HID \u6E96\u62E0\u30DE\u30A6\u30B9",
+      "Service": "mouhid",
+      "Class": "Mouse",
+      "Depth": 7,
+      "Parent": 34,
+      "Problem": 0,
+      "Enumerator": "HID"
+    },
+    {
+      "Id": "USB\\VID_0BDA\u0026PID_C821\\(\u7701\u7565)",
+      "Name": "Realtek Bluetooth Adapter",
+      "Service": "BTHUSB",
+      "Class": "Bluetooth",
+      "Depth": 6,
+      "Parent": 27,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "USB\\VID_0573\u0026PID_1573\\(\u7701\u7565)",
+      "Name": "USB Composite Device",
+      "Service": "usbccgp",
+      "Class": "USB",
+      "Depth": 6,
+      "Parent": 27,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "USB\\VID_0573\u0026PID_1573\u0026MI_00\\(\u7701\u7565)",
+      "Name": "USB Audio and HID",
+      "Service": "usbaudio",
+      "Class": "MEDIA",
+      "Depth": 7,
+      "Parent": 37,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "SWD\\MMDEVAPI\\{0.0.1.00000000}.{33AF81EC-989C-475B-BE77-2D81C9F2ABF8}",
+      "Name": "Microphone (USB Audio and HID)",
+      "Service": "",
+      "Class": "AudioEndpoint",
+      "Depth": 8,
+      "Parent": 38,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MMDEVAPI\\{0.0.0.00000000}.{2227284B-C421-4733-9B1A-3D20F1D0C11F}",
+      "Name": "\u30B9\u30D4\u30FC\u30AB\u30FC (USB Audio and HID)",
+      "Service": "",
+      "Class": "AudioEndpoint",
+      "Depth": 8,
+      "Parent": 38,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "USB\\VID_0573\u0026PID_1573\u0026MI_03\\(\u7701\u7565)",
+      "Name": "USB \u5165\u529B\u30C7\u30D0\u30A4\u30B9",
+      "Service": "HidUsb",
+      "Class": "HIDClass",
+      "Depth": 7,
+      "Parent": 37,
+      "Problem": 0,
+      "Enumerator": "USB"
+    },
+    {
+      "Id": "HID\\VID_0573\u0026PID_1573\u0026MI_03\\(\u7701\u7565)",
+      "Name": "HID \u6E96\u62E0\u30C7\u30D0\u30A4\u30B9",
+      "Service": "",
+      "Class": "HIDClass",
+      "Depth": 8,
+      "Parent": 41,
+      "Problem": 0,
+      "Enumerator": "HID"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54EF\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " Shared SRAM - 54EF",
+      "Service": "",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54E0\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "Intel(R) Management Engine Interface #1",
+      "Service": "MEIx64",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "SWD\\DRIVERENUM\\OEM_DAL_COMPONENT\u00264\u0026D290D03\u00260",
+      "Name": "Intel(R) Dynamic Application Loader Host Interface",
+      "Service": "",
+      "Class": "SoftwareComponent",
+      "Depth": 5,
+      "Parent": 44,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\DRIVERENUM\\OEM_ES_COMPONENT\u00264\u0026D290D03\u00260",
+      "Name": "Intel(R) iCLS Client",
+      "Service": "",
+      "Class": "SoftwareComponent",
+      "Depth": 5,
+      "Parent": 44,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\DRIVERENUM\\OEM_WMI_COMPONENT\u00264\u0026D290D03\u00260",
+      "Name": "Intel(R) Management Engine WMI Provider",
+      "Service": "",
+      "Class": "SoftwareComponent",
+      "Depth": 5,
+      "Parent": 44,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54D3\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "\u6A19\u6E96 SATA AHCI \u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "storahci",
+      "Class": "HDC",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "SCSI\\DISK\u0026VEN_KOWIN\u0026PROD_KAE2000A512NS87\\(\u7701\u7565)",
+      "Name": "KOWIN KAE2000A512NS87",
+      "Service": "disk",
+      "Class": "DiskDrive",
+      "Depth": 5,
+      "Parent": 48,
+      "Problem": 0,
+      "Enumerator": "SCSI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54C4\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "Intel SD Host Controller",
+      "Service": "sdbus",
+      "Class": "SDHost",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54BE\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " PCI Express Root Port #7 - 54BE",
+      "Service": "pci",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_10EC\u0026DEV_8168\u0026SUBSYS_012310EC\u0026REV_15\\(\u7701\u7565)",
+      "Name": "Realtek PCIe GbE Family Controller",
+      "Service": "rt640x64",
+      "Class": "Net",
+      "Depth": 5,
+      "Parent": 51,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54B0\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " PCI Express Root Port #9 - 54B0",
+      "Service": "pci",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_10EC\u0026DEV_C821\u0026SUBSYS_C82110EC\u0026REV_00\\(\u7701\u7565)",
+      "Name": "Realtek 8821CE Wireless LAN 802.11ac PCI-E NIC",
+      "Service": "RTWlanE",
+      "Class": "Net",
+      "Depth": 5,
+      "Parent": 53,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\\VWIFIMP_WFD\\(\u7701\u7565)",
+      "Name": "Microsoft Wi-Fi Direct Virtual Adapter",
+      "Service": "vwifimp",
+      "Class": "Net",
+      "Depth": 6,
+      "Parent": 54,
+      "Problem": 0,
+      "Enumerator": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}"
+    },
+    {
+      "Id": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\\VWIFIMP_WFD\\(\u7701\u7565)",
+      "Name": "Microsoft Wi-Fi Direct Virtual Adapter #2",
+      "Service": "vwifimp",
+      "Class": "Net",
+      "Depth": 6,
+      "Parent": 54,
+      "Problem": 0,
+      "Enumerator": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_5482\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " LPC/eSPI - 5482",
+      "Service": "msisadrv",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "ACPI\\PNP0103\\0",
+      "Name": "\u9AD8\u7CBE\u5EA6\u30A4\u30D9\u30F3\u30C8 \u30BF\u30A4\u30DE\u30FC",
+      "Service": "",
+      "Class": "System",
+      "Depth": 5,
+      "Parent": 57,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0000\\(\u7701\u7565)",
+      "Name": "\u30D7\u30ED\u30B0\u30E9\u30E0\u53EF\u80FD\u5272\u308A\u8FBC\u307F\u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "",
+      "Class": "System",
+      "Depth": 5,
+      "Parent": 57,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C02\\2",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 5,
+      "Parent": 57,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0100\\(\u7701\u7565)",
+      "Name": "\u30B7\u30B9\u30C6\u30E0 \u30BF\u30A4\u30DE\u30FC",
+      "Service": "",
+      "Class": "System",
+      "Depth": 5,
+      "Parent": 57,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\INTC1099\\(\u7701\u7565)",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 5,
+      "Parent": 57,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54C8\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": "High Definition Audio \u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC",
+      "Service": "HDAudBus",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "HDAUDIO\\SGPC_FUNC_01\u0026VEN_8086\u0026DEV_281C\u0026SUBSYS_80860101\u0026REV_1000\\(\u7701\u7565)",
+      "Name": "HD Audio Driver for Display Audio",
+      "Service": "AcxHdAudio",
+      "Class": "MEDIA",
+      "Depth": 5,
+      "Parent": 63,
+      "Problem": 0,
+      "Enumerator": "HDAUDIO"
+    },
+    {
+      "Id": "HDAUDIO\\SUBFUNC_01\u0026VEN_8086\u0026DEV_281C\u0026NID_0001\u0026SUBSYS_00000000\u0026REV_1000\\(\u7701\u7565)",
+      "Name": "HD Audio Driver for Display Audio",
+      "Service": "",
+      "Class": "MEDIA",
+      "Depth": 6,
+      "Parent": 64,
+      "Problem": 0,
+      "Enumerator": "HDAUDIO"
+    },
+    {
+      "Id": "SWD\\MMDEVAPI\\{0.0.0.00000000}.{82C29A51-E6BA-4F41-87BA-CF71C20F0E51}",
+      "Name": "MF24X3C (3- HD Audio Driver for Display Audio)",
+      "Service": "",
+      "Class": "AudioEndpoint",
+      "Depth": 7,
+      "Parent": 65,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54A3\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " SMBus - 54A3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "PCI\\VEN_8086\u0026DEV_54A4\u0026SUBSYS_72708086\u0026REV_00\\(\u7701\u7565)",
+      "Name": " SPI (flash) Controller - 54A4",
+      "Service": "",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "PCI"
+    },
+    {
+      "Id": "ACPI\\PNP0C02\\1",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 4,
+      "Parent": 20,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\ACPI000E\\(\u7701\u7565)",
+      "Name": "ACPI \u30A6\u30A7\u30A4\u30AF \u30A2\u30E9\u30FC\u30E0",
+      "Service": "acpitime",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C02\\IOTRAPS",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C02\\5",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\INTC1057\\(\u7701\u7565)",
+      "Name": "Intel(R) Serial IO GPIO Host Controller - INTC1057",
+      "Service": "iaLPSS2_GPIO2_ADL_N",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C02\\ISCLK",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0E\\(\u7701\u7565)",
+      "Name": "ACPI \u30B9\u30EA\u30FC\u30D7 \u30DC\u30BF\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\\0",
+      "Name": "Intel(R) N95",
+      "Service": "intelppm",
+      "Class": "Processor",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\\1",
+      "Name": "Intel(R) N95",
+      "Service": "intelppm",
+      "Class": "Processor",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\\2",
+      "Name": "Intel(R) N95",
+      "Service": "intelppm",
+      "Class": "Processor",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\GENUINEINTEL_-_INTEL64_FAMILY_6_MODEL_190_-_INTEL(R)_N95\\3",
+      "Name": "Intel(R) N95",
+      "Service": "intelppm",
+      "Class": "Processor",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\ACPI000C\\(\u7701\u7565)",
+      "Name": "ACPI \u30D7\u30ED\u30BB\u30C3\u30B5 \u30A2\u30B0\u30EA\u30B2\u30FC\u30BF\u30FC ",
+      "Service": "acpipagr",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C14\\DSARDEV",
+      "Name": "Microsoft Windows Management Interface for ACPI",
+      "Service": "WmiAcpi",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C14\\TESTDEV",
+      "Name": "Microsoft Windows Management Interface for ACPI",
+      "Service": "WmiAcpi",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\INT33A1\\1",
+      "Name": "Intel(R) Power Engine Plug-in",
+      "Service": "intelpep",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0C\\(\u7701\u7565)",
+      "Name": "ACPI \u96FB\u6E90\u30DC\u30BF\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\MSFT0101\\1",
+      "Name": "\u30C8\u30E9\u30B9\u30C6\u30C3\u30C9 \u30D7\u30E9\u30C3\u30C8\u30D5\u30A9\u30FC\u30E0 \u30E2\u30B8\u30E5\u30FC\u30EB 2.0",
+      "Service": "TPM",
+      "Class": "SecurityDevices",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0B\\0",
+      "Name": "ACPI \u30D5\u30A1\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0B\\1",
+      "Name": "ACPI \u30D5\u30A1\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0B\\2",
+      "Name": "ACPI \u30D5\u30A1\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0B\\3",
+      "Name": "ACPI \u30D5\u30A1\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\PNP0C0B\\4",
+      "Name": "ACPI \u30D5\u30A1\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\THERMALZONE\\TZ00",
+      "Name": "ACPI \u6E29\u5EA6\u7BA1\u7406\u30BE\u30FC\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\INT340E\\(\u7701\u7565)",
+      "Name": "\u30DE\u30B6\u30FC\u30DC\u30FC\u30C9 \u30EA\u30BD\u30FC\u30B9",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI\\FIXEDBUTTON\\(\u7701\u7565)",
+      "Name": "ACPI Fixed Feature \u30DC\u30BF\u30F3",
+      "Service": "",
+      "Class": "System",
+      "Depth": 3,
+      "Parent": 19,
+      "Problem": 0,
+      "Enumerator": "ACPI"
+    },
+    {
+      "Id": "ACPI_HAL\\UEFI\\0",
+      "Name": "Microsoft UEFI \u5BFE\u5FDC\u30B7\u30B9\u30C6\u30E0",
+      "Service": "UEFI",
+      "Class": "System",
+      "Depth": 2,
+      "Parent": 18,
+      "Problem": 0,
+      "Enumerator": "ACPI_HAL"
+    },
+    {
+      "Id": "UEFI\\RES_{23192307-D667-4BDF-AF1A-6059DB171246}\\0",
+      "Name": "\u30C7\u30D0\u30A4\u30B9 \u30D5\u30A1\u30FC\u30E0\u30A6\u30A7\u30A2",
+      "Service": "",
+      "Class": "Firmware",
+      "Depth": 3,
+      "Parent": 94,
+      "Problem": 0,
+      "Enumerator": "UEFI"
+    },
+    {
+      "Id": "UEFI\\RES_{2FE2CBFC-B9AA-4A93-AB5B-40173B581C42}\\0",
+      "Name": "\u30C7\u30D0\u30A4\u30B9 \u30D5\u30A1\u30FC\u30E0\u30A6\u30A7\u30A2",
+      "Service": "",
+      "Class": "Firmware",
+      "Depth": 3,
+      "Parent": 94,
+      "Problem": 0,
+      "Enumerator": "UEFI"
+    },
+    {
+      "Id": "UEFI\\RES_{4E88068B-41B2-4E05-893C-DB0B43F7D348}\\0",
+      "Name": "\u30C7\u30D0\u30A4\u30B9 \u30D5\u30A1\u30FC\u30E0\u30A6\u30A7\u30A2",
+      "Service": "",
+      "Class": "Firmware",
+      "Depth": 3,
+      "Parent": 94,
+      "Problem": 0,
+      "Enumerator": "UEFI"
+    },
+    {
+      "Id": "UEFI\\RES_{69585D92-B50A-4AD7-B265-2EB1AE066574}\\0",
+      "Name": "\u30C7\u30D0\u30A4\u30B9 \u30D5\u30A1\u30FC\u30E0\u30A6\u30A7\u30A2",
+      "Service": "",
+      "Class": "Firmware",
+      "Depth": 3,
+      "Parent": 94,
+      "Problem": 0,
+      "Enumerator": "UEFI"
+    },
+    {
+      "Id": "ROOT\\VPCIVSP\\0000",
+      "Name": "Microsoft Hyper-V PCI \u30B5\u30FC\u30D0\u30FC",
+      "Service": "vpcivsp",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\BASICRENDER\\0000",
+      "Name": "Microsoft \u57FA\u672C\u30EC\u30F3\u30C0\u30EA\u30F3\u30B0 \u30C9\u30E9\u30A4\u30D0\u30FC",
+      "Service": "BasicRender",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\STORVSP\\0000",
+      "Name": "Microsoft Hyper-V \u4EEE\u60F3\u30C7\u30A3\u30B9\u30AF \u30B5\u30FC\u30D0\u30FC",
+      "Service": "storvsp",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\NDISVIRTUALBUS\\0000",
+      "Name": "NDIS \u4EEE\u60F3\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF \u30A2\u30C0\u30D7\u30BF\u30FC\u5217\u6319\u5B50",
+      "Service": "NdisVirtualBus",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\MSSMBIOS\\0000",
+      "Name": "Microsoft System Management BIOS Driver",
+      "Service": "mssmbios",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\SYSTEM\\0000",
+      "Name": "\u30D7\u30E9\u30B0 \u30A2\u30F3\u30C9 \u30D7\u30EC\u30A4 \u30BD\u30D5\u30C8\u30A6\u30A7\u30A2 \u30C7\u30D0\u30A4\u30B9\u5217\u6319\u5B50",
+      "Service": "swenum",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "ROOT\\RDPBUS\\0000",
+      "Name": "\u30EA\u30E2\u30FC\u30C8 \u30C7\u30B9\u30AF\u30C8\u30C3\u30D7 \u30C7\u30D0\u30A4\u30B9 \u30EA\u30C0\u30A4\u30EC\u30AF\u30BF\u30FC \u30D0\u30B9",
+      "Service": "rdpbus",
+      "Class": "System",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    },
+    {
+      "Id": "SWD\\COMPUTER\\MFG_DEFAULT_STRING\u0026FAM_DEFAULT_STRING\u0026PROD_DEFAULT_STRING\u0026SKU_DEFAULT_STRING",
+      "Name": "Default string Default string",
+      "Service": "",
+      "Class": "Computer",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\DRIVERENUM\\{96BEDF2C-18CB-4A15-B821-5E95ED0FEA61}#VOCAEFFECTPACK\u00261\u00263095A27\u00260",
+      "Name": "Voice Clarity",
+      "Service": "",
+      "Class": "AudioProcessingObject",
+      "Depth": 2,
+      "Parent": 106,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\RADIO\\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2}",
+      "Name": "Microsoft Radio Device Enumeration Bus",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\RADIO\\BLUETOOTH_A843A4F5E335",
+      "Name": "Bluetooth",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 2,
+      "Parent": 108,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\RADIO\\{1D4D3AB0-1824-4A6E-B082-E8B206D4B5EC}",
+      "Name": "Wi-Fi",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 2,
+      "Parent": 108,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MMDEVAPI\\MICROSOFTGSWAVETABLESYNTH",
+      "Name": "Microsoft GS Wavetable Synth",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSDAS\\{CE958E9A-424F-4C88-86F4-11314821E75A}",
+      "Name": "Microsoft Device Association Root Enumerator",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\PRINTENUM\\PRINTQUEUES",
+      "Name": "\u30EB\u30FC\u30C8\u5370\u5237\u30AD\u30E5\u30FC",
+      "Service": "",
+      "Class": "PrintQueue",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\PRINTENUM\\{6F289390-59AC-4BF3-96E8-C9FE52918027}",
+      "Name": "OneNote (Desktop)",
+      "Service": "",
+      "Class": "PrintQueue",
+      "Depth": 2,
+      "Parent": 113,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\PRINTENUM\\{6B4BA364-A2EC-4D93-BE63-A519A03116C6}",
+      "Name": "Microsoft Print to PDF",
+      "Service": "",
+      "Class": "PrintQueue",
+      "Depth": 2,
+      "Parent": 113,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\PRINTENUM\\{48EEC489-EBA5-4D70-870B-77793B7D670B}",
+      "Name": "OneNote (\u30C7\u30B9\u30AF\u30C8\u30C3\u30D7) - \u4FDD\u8B77",
+      "Service": "",
+      "Class": "PrintQueue",
+      "Depth": 2,
+      "Parent": 113,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\{5E259276-BC7E-40E3-B93B-8F89B5F3ABC0}",
+      "Name": "Microsoft RRAS Root Enumerator",
+      "Service": "",
+      "Class": "SoftwareDevice",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_SSTPMINIPORT",
+      "Name": "WAN Miniport (SSTP)",
+      "Service": "RasSstp",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_AGILEVPNMINIPORT",
+      "Name": "WAN Miniport (IKEv2)",
+      "Service": "RasAgileVpn",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_L2TPMINIPORT",
+      "Name": "WAN Miniport (L2TP)",
+      "Service": "Rasl2tp",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_PPTPMINIPORT",
+      "Name": "WAN Miniport (PPTP)",
+      "Service": "PptpMiniport",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_PPPOEMINIPORT",
+      "Name": "WAN Miniport (PPPOE)",
+      "Service": "RasPppoe",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_NDISWANIP",
+      "Name": "WAN Miniport (IP)",
+      "Service": "NdisWan",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_NDISWANIPV6",
+      "Name": "WAN Miniport (IPv6)",
+      "Service": "NdisWan",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "SWD\\MSRRAS\\MS_NDISWANBH",
+      "Name": "WAN Miniport (Network Monitor)",
+      "Service": "NdisWan",
+      "Class": "Net",
+      "Depth": 2,
+      "Parent": 117,
+      "Problem": 0,
+      "Enumerator": "SWD"
+    },
+    {
+      "Id": "ROOT\\VMS_VSMP\\0000",
+      "Name": "Hyper-V Virtual Switch Extension Adapter",
+      "Service": "VMSMP",
+      "Class": "Net",
+      "Depth": 1,
+      "Parent": 0,
+      "Problem": 0,
+      "Enumerator": "ROOT"
+    }
+  ],
+  "Acpi": [
+    "DBGP",
+    "MCFG",
+    "FACP",
+    "APIC",
+    "DMAR",
+    "HPET",
+    "FPDT",
+    "FIDT",
+    "MSDM",
+    "SSDT",
+    "SSDT",
+    "SSDT",
+    "SSDT",
+    "SSDT",
+    "UEFI",
+    "NHLT",
+    "LPIT",
+    "SSDT",
+    "SSDT",
+    "DBG2",
+    "SSDT",
+    "SSDT",
+    "SSDT",
+    "SSDT",
+    "BGRT",
+    "TPM2",
+    "PHAT",
+    "WSMT"
+  ],
+  "Smbios": [
+    {
+      "Type": 0,
+      "Handle": 0,
+      "Strings": [
+        "American Megatrends International, LLC.",
+        "5.27",
+        "06/05/2023"
+      ]
+    },
+    {
+      "Type": 1,
+      "Handle": 1,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 2,
+      "Handle": 2,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 3,
+      "Handle": 3,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 4,
+      "Strings": [
+        "Internal Connector 1",
+        "External Connector 1"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 5,
+      "Strings": [
+        "Internal Connector 2",
+        "External Connector 2"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 6,
+      "Strings": [
+        "Internal Connector 3",
+        "External Connector 3"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 7,
+      "Strings": [
+        "Internal Connector 4",
+        "External Connector 4"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 8,
+      "Strings": [
+        "Internal Connector 5",
+        "External Connector 5"
+      ]
+    },
+    {
+      "Type": 9,
+      "Handle": 9,
+      "Strings": [
+        "Slot 1"
+      ]
+    },
+    {
+      "Type": 9,
+      "Handle": 10,
+      "Strings": [
+        "Slot 2"
+      ]
+    },
+    {
+      "Type": 9,
+      "Handle": 11,
+      "Strings": [
+        "Slot 3"
+      ]
+    },
+    {
+      "Type": 9,
+      "Handle": 12,
+      "Strings": [
+        "Slot 4"
+      ]
+    },
+    {
+      "Type": 9,
+      "Handle": 13,
+      "Strings": [
+        "Slot 5"
+      ]
+    },
+    {
+      "Type": 10,
+      "Handle": 14,
+      "Strings": [
+        "Device 1"
+      ]
+    },
+    {
+      "Type": 11,
+      "Handle": 15,
+      "Strings": [
+        "Default string"
+      ]
+    },
+    {
+      "Type": 12,
+      "Handle": 16,
+      "Strings": [
+        "Default string"
+      ]
+    },
+    {
+      "Type": 13,
+      "Handle": 17,
+      "Strings": [
+        "en|US|iso8859-1"
+      ]
+    },
+    {
+      "Type": 26,
+      "Handle": 18,
+      "Strings": [
+        "Voltage Probe #1"
+      ]
+    },
+    {
+      "Type": 26,
+      "Handle": 19,
+      "Strings": [
+        "Voltage Probe #2"
+      ]
+    },
+    {
+      "Type": 27,
+      "Handle": 20,
+      "Strings": [
+        "Cooling device #1"
+      ]
+    },
+    {
+      "Type": 27,
+      "Handle": 21,
+      "Strings": [
+        "Cooling device #2"
+      ]
+    },
+    {
+      "Type": 27,
+      "Handle": 22,
+      "Strings": [
+        "Cooling device #3"
+      ]
+    },
+    {
+      "Type": 28,
+      "Handle": 23,
+      "Strings": [
+        "Temperature Probe #1"
+      ]
+    },
+    {
+      "Type": 28,
+      "Handle": 24,
+      "Strings": [
+        "Temperature Probe #2"
+      ]
+    },
+    {
+      "Type": 28,
+      "Handle": 25,
+      "Strings": [
+        "Temperature Probe #3"
+      ]
+    },
+    {
+      "Type": 28,
+      "Handle": 26,
+      "Strings": [
+        "Temperature Probe #4"
+      ]
+    },
+    {
+      "Type": 29,
+      "Handle": 27,
+      "Strings": [
+        "Electrical Probe #1"
+      ]
+    },
+    {
+      "Type": 29,
+      "Handle": 28,
+      "Strings": [
+        "Electrical Probe #2"
+      ]
+    },
+    {
+      "Type": 29,
+      "Handle": 29,
+      "Strings": [
+        "Electrical Probe #3"
+      ]
+    },
+    {
+      "Type": 29,
+      "Handle": 30,
+      "Strings": [
+        "Electrical Probe #4"
+      ]
+    },
+    {
+      "Type": 29,
+      "Handle": 31,
+      "Strings": [
+        "Electrical Probe #5"
+      ]
+    },
+    {
+      "Type": 32,
+      "Handle": 32,
+      "Strings": []
+    },
+    {
+      "Type": 34,
+      "Handle": 33,
+      "Strings": [
+        "Management Dev #1"
+      ]
+    },
+    {
+      "Type": 39,
+      "Handle": 34,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 39,
+      "Handle": 35,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 39,
+      "Handle": 36,
+      "Strings": [
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string",
+        "Default string"
+      ]
+    },
+    {
+      "Type": 44,
+      "Handle": 37,
+      "Strings": []
+    },
+    {
+      "Type": 45,
+      "Handle": 38,
+      "Strings": [
+        "BIOS Firmware",
+        "5.27",
+        "00000000-0000-0000-0000-000000000000",
+        "06/05/2023",
+        "Default string",
+        "5.27"
+      ]
+    },
+    {
+      "Type": 16,
+      "Handle": 39,
+      "Strings": []
+    },
+    {
+      "Type": 17,
+      "Handle": 40,
+      "Strings": [
+        "Controller0-ChannelA-DIMM0",
+        "BANK 0",
+        "0x0E9D",
+        "0040A5AC",
+        "9876543210",
+        "KINSOTIN16GB2666MHZ "
+      ]
+    },
+    {
+      "Type": 17,
+      "Handle": 41,
+      "Strings": [
+        "Controller1-ChannelA-DIMM0",
+        "BANK 0",
+        "9876543210"
+      ]
+    },
+    {
+      "Type": 19,
+      "Handle": 42,
+      "Strings": []
+    },
+    {
+      "Type": 43,
+      "Handle": 43,
+      "Strings": [
+        "TPM 2.0",
+        "INTEL"
+      ]
+    },
+    {
+      "Type": 20,
+      "Handle": 44,
+      "Strings": []
+    },
+    {
+      "Type": 221,
+      "Handle": 45,
+      "Strings": [
+        "FSP Binary Version"
+      ]
+    },
+    {
+      "Type": 221,
+      "Handle": 46,
+      "Strings": [
+        "Reference Code - CPU",
+        "uCode Version",
+        "TXT ACM version"
+      ]
+    },
+    {
+      "Type": 221,
+      "Handle": 47,
+      "Strings": [
+        "Reference Code - ME",
+        "MEBx version",
+        "ME Firmware Version",
+        "Consumer SKU"
+      ]
+    },
+    {
+      "Type": 221,
+      "Handle": 48,
+      "Strings": [
+        "Reference Code - PCH",
+        "PCH-CRID Status",
+        "Disabled",
+        "PCH-CRID Original Value",
+        "PCH-CRID New Value",
+        "OPROM - RST - RAID",
+        "PCH Hsio Version"
+      ]
+    },
+    {
+      "Type": 221,
+      "Handle": 49,
+      "Strings": [
+        "Reference Code - SA - System Agent",
+        "Reference Code - MRC",
+        "SA - PCIe Version",
+        "SA-CRID Status",
+        "Disabled",
+        "SA-CRID Original Value",
+        "SA-CRID New Value",
+        "OPROM - VBIOS",
+        "IO Manageability Engine FW Version",
+        "PHY Build Version",
+        "Thunderbolt(TM) FW Version",
+        "System Agent Manageability Engine FW Version"
+      ]
+    },
+    {
+      "Type": 7,
+      "Handle": 50,
+      "Strings": [
+        "L1 Cache"
+      ]
+    },
+    {
+      "Type": 7,
+      "Handle": 51,
+      "Strings": [
+        "L1 Cache"
+      ]
+    },
+    {
+      "Type": 7,
+      "Handle": 52,
+      "Strings": [
+        "L2 Cache"
+      ]
+    },
+    {
+      "Type": 7,
+      "Handle": 53,
+      "Strings": [
+        "L3 Cache"
+      ]
+    },
+    {
+      "Type": 4,
+      "Handle": 54,
+      "Strings": [
+        "U3E1",
+        "Intel(R) Corporation",
+        "Intel(R) N95",
+        "To Be Filled By O.E.M.",
+        "To Be Filled By O.E.M.",
+        "To Be Filled By O.E.M."
+      ]
+    },
+    {
+      "Type": 131,
+      "Handle": 55,
+      "Strings": []
+    },
+    {
+      "Type": 41,
+      "Handle": 56,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 57,
+      "Strings": [
+        "Onboard - Video"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 58,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 59,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 60,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 61,
+      "Strings": [
+        "Onboard - SATA"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 62,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 63,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 64,
+      "Strings": [
+        "Onboard - Sound"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 65,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 41,
+      "Handle": 66,
+      "Strings": [
+        "Onboard - Other"
+      ]
+    },
+    {
+      "Type": 221,
+      "Handle": 67,
+      "Strings": [
+        "Lan Phy Version",
+        "Sensor Firmware Version",
+        "Debug Mode Status",
+        "Disabled",
+        "Performance Mode Status",
+        "Disabled",
+        "Debug Use USB(Disabled:Serial)",
+        "Disabled",
+        "ICC Overclocking Version",
+        "UNDI Version",
+        "EC FW Version",
+        "GOP Version",
+        "Royal Park Version",
+        "Platform Version"
+      ]
+    },
+    {
+      "Type": 32,
+      "Handle": 68,
+      "Strings": []
+    },
+    {
+      "Type": 13,
+      "Handle": 69,
+      "Strings": [
+        "enUS"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 70,
+      "Strings": [
+        "None",
+        "Keyboard"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 71,
+      "Strings": [
+        "None",
+        "Mouse"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 72,
+      "Strings": [
+        "None",
+        "COM 1"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 73,
+      "Strings": [
+        "J1A2B",
+        "Video"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 74,
+      "Strings": [
+        "J3A2",
+        "HDMI"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 75,
+      "Strings": [
+        "None",
+        "USB1.1 - 1#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 76,
+      "Strings": [
+        "None",
+        "USB1.1 - 2#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 77,
+      "Strings": [
+        "None",
+        "USB1.1 - 3#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 78,
+      "Strings": [
+        "None",
+        "USB1.1 - 4#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 79,
+      "Strings": [
+        "None",
+        "USB1.1 - 5#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 80,
+      "Strings": [
+        "None",
+        "USB2.0 - 1#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 81,
+      "Strings": [
+        "None",
+        "USB2.0 - 2#"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 82,
+      "Strings": [
+        "None",
+        "Ethernet"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 83,
+      "Strings": [
+        "J8J1",
+        "SATA Port 0 Direct Connect"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 84,
+      "Strings": [
+        "J7J1",
+        "eSATA Port 4"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 85,
+      "Strings": [
+        "J6J1",
+        "eSATA Port 3"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 86,
+      "Strings": [
+        "J7G1 - SATA Port 2",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 87,
+      "Strings": [
+        "J7G2 - SATA Port 1",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 88,
+      "Strings": [
+        "J1F2",
+        "AC IN"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 89,
+      "Strings": [
+        "J5B1 - PCH JTAG",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 90,
+      "Strings": [
+        "J9A1 - TPM/PORT 80",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 91,
+      "Strings": [
+        "J9E4 - HDA 2X8 Header",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 92,
+      "Strings": [
+        "J9E7 - HDA 8Pin Header",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 93,
+      "Strings": [
+        "J8F1 - HDA HDMI",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 94,
+      "Strings": [
+        "J9E3 - Scan Matrix Keyboard",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 95,
+      "Strings": [
+        "J8E1 - SPI Program",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 96,
+      "Strings": [
+        "J9E5 - LPC Hot Docking",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 97,
+      "Strings": [
+        "J9G2 - LPC SIDE BAND",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 98,
+      "Strings": [
+        "J8F2 - LPC Slot",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 99,
+      "Strings": [
+        "J8H3 - PCH XDP",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 100,
+      "Strings": [
+        "J6H1 - SATA Power",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 101,
+      "Strings": [
+        "J5J1 - FP Header",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 102,
+      "Strings": [
+        "J4H1 - ATX Power",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 103,
+      "Strings": [
+        "J1J3 - AVMC",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 104,
+      "Strings": [
+        "J1H1 - BATT B",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 105,
+      "Strings": [
+        "J1H2 - BATT A",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 106,
+      "Strings": [
+        "J2G1 - CPU Fan",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 107,
+      "Strings": [
+        "J1D3 - XDP",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 108,
+      "Strings": [
+        "J4V1 - Memory Slot 1",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 109,
+      "Strings": [
+        "J4V2 - Memory Slot 2",
+        "None"
+      ]
+    },
+    {
+      "Type": 8,
+      "Handle": 110,
+      "Strings": [
+        "J4C1 - FAN PWR",
+        "None"
+      ]
+    },
+    {
+      "Type": 133,
+      "Handle": 111,
+      "Strings": []
+    },
+    {
+      "Type": 136,
+      "Handle": 112,
+      "Strings": []
+    },
+    {
+      "Type": 14,
+      "Handle": 113,
+      "Strings": [
+        "$MEI"
+      ]
+    },
+    {
+      "Type": 219,
+      "Handle": 114,
+      "Strings": [
+        "MEI1",
+        "MEI2",
+        "MEI3",
+        "MEI4"
+      ]
+    },
+    {
+      "Type": 136,
+      "Handle": 115,
+      "Strings": []
+    },
+    {
+      "Type": 14,
+      "Handle": 116,
+      "Strings": [
+        "Firmware Version Info"
+      ]
+    },
+    {
+      "Type": 127,
+      "Handle": 117,
+      "Strings": []
+    }
+  ],
+  "Modules": [
+    "WinBootQuest.Tests.exe",
+    "ntdll.dll",
+    "KERNEL32.DLL",
+    "KERNELBASE.dll",
+    "apphelp.dll",
+    "SHELL32.dll",
+    "msvcp_win.dll",
+    "ucrtbase.dll",
+    "USER32.dll",
+    "win32u.dll",
+    "GDI32.dll",
+    "gdi32full.dll",
+    "ADVAPI32.dll",
+    "msvcrt.dll",
+    "sechost.dll",
+    "RPCRT4.dll",
+    "IMM32.DLL",
+    "hostfxr.dll",
+    "hostpolicy.dll",
+    "coreclr.dll",
+    "ole32.dll",
+    "combase.dll",
+    "OLEAUT32.dll",
+    "bcryptPrimitives.dll",
+    "kernel.appcore.dll",
+    "System.Private.CoreLib.dll",
+    "clrjit.dll",
+    "icu.dll",
+    "WinBootQuest.Tests.dll",
+    "System.Runtime.dll",
+    "uxtheme.dll",
+    "WinBootQuest.Core.dll",
+    "System.Console.dll",
+    "System.Collections.dll",
+    "System.Text.Encoding.Extensions.dll",
+    "System.Linq.dll",
+    "System.Threading.dll",
+    "System.Runtime.InteropServices.dll",
+    "cfgmgr32.dll",
+    "System.Diagnostics.Process.dll",
+    "System.ComponentModel.Primitives.dll",
+    "System.Collections.NonGeneric.dll",
+    "Microsoft.Win32.Primitives.dll"
+  ],
+  "Experiments": {
+    "child": [
+      "self=1672,14088,powershell",
+      "proc=3096,1672,cmd.exe,1",
+      "proc=15236,3096,conhost.exe,1",
+      "proc=14868,3096,PING.EXE,1",
+      "exited=True"
+    ],
+    "sqlconn": [
+      "port=60388",
+      "shm=Shared memory/NTLM/51,112ms",
+      "tcp=TCP/NTLM/51,119ms"
+    ],
+    "deps": [
+      "dep=MSSQL$SQLEXPRESS|Running|KEYISO|SQLAgent$SQLEXPRESS",
+      "dep=Winmgmt|Running|RPCSS|",
+      "dep=Dnscache|Running|nsi,Afd|RemoteAccess,RasMan,WlanSvc,icssvc,Wcmsvc,NcaSvc,iphlpsvc,WinHttpAutoProxySvc,debugregsvc",
+      "dep=LanmanServer|Running|SamSS,Srv2|"
+    ],
+    "ports": [
+      "port=80|wslrelay|13416|",
+      "port=135|svchost|1264|RpcEptMapper,RpcSs",
+      "port=139|System|4|",
+      "port=445|System|4|",
+      "port=3000|wslrelay|13416|",
+      "port=5040|svchost|7268|CDPSvc",
+      "port=5432|wslrelay|13416|",
+      "port=5433|wslrelay|13416|",
+      "port=5985|System|4|",
+      "port=8080|wslrelay|13416|",
+      "port=8082|System|4|",
+      "port=10050|wslrelay|13416|",
+      "port=10051|wslrelay|13416|",
+      "port=47001|System|4|",
+      "port=49664|lsass|740|EFS,KeyIso",
+      "port=49665|wininit|928|",
+      "port=49666|svchost|1684|Schedule",
+      "port=49667|svchost|2092|EventLog",
+      "port=49669|spoolsv|3408|Spooler",
+      "port=49670|jhi_service|3468|jhi_service",
+      "port=49671|msdtc|2352|MSDTC",
+      "port=60388|sqlservr|7884|MSSQL$SQLEXPRESS",
+      "port=65014|services|716|"
+    ],
+    "driver": [
+      "drv=NET|Hyper-V Virtual Switch Extension Adapter|10.0.26100.1|Microsoft|wvms_mp_windows.inf|True",
+      "drv=NET|WAN Miniport (Network Monitor)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (IPv6)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (IP)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (PPPOE)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (PPTP)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (L2TP)|10.0.26100.1|Microsoft|netrasa.inf|True",
+      "drv=NET|WAN Miniport (IKEv2)|10.0.26100.1|Microsoft|netavpna.inf|True",
+      "drv=NET|WAN Miniport (SSTP)|10.0.26100.1|Microsoft|netsstpa.inf|True",
+      "drv=NET|Microsoft Wi-Fi Direct Virtual Adapter|10.0.26100.8972|Microsoft|netvwifimp.inf|True",
+      "drv=NET|Microsoft Wi-Fi Direct Virtual Adapter|10.0.26100.8972|Microsoft|netvwifimp.inf|True",
+      "drv=NET|Realtek 8821CE Wireless LAN 802.11ac PCI-E NIC|2024.10.138.3|Realtek Semiconductor Corp.|oem14.inf|True"
+    ]
+  }
+}

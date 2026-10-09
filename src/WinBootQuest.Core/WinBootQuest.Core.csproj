@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- 作者の PC で取った実測の控え (調べる前・調べられない PC でも同じ画面を見せるため) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\machine-snapshot.json" LogicalName="machine-snapshot.json" />
+  </ItemGroup>
+
+</Project>

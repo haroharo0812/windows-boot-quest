@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinBootQuest.App/WinBootQuest.App.csproj" />
+    <Project Path="src/WinBootQuest.Core/WinBootQuest.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinBootQuest.Tests/WinBootQuest.Tests.csproj" />
+  </Folder>
+</Solution>
