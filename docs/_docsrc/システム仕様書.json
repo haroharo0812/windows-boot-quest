@@ -1,0 +1,2022 @@
+{
+ "system": "ブートクエスト Windows 編 ～電源ボタンからアプリまで～",
+ "doc": "システム仕様書",
+ "subtitle": "C# WinForms (.NET 10・外部パッケージなし) の 384×216 ドット絵エンジンで Windows の起動を 10 ステージで解説し、Windows API と PowerShell 5.1 の読むだけの調査でこの PC を実測するアプリ",
+ "out": "../システム仕様書.pdf",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "WinBootQuest.exe 1.0.0 (WinBootQuest.App.csproj の Version)"
+  ],
+  [
+   "動作環境",
+   "Windows 10/11 x64・.NET 10 デスクトップランタイム (実機ラボは Windows PowerShell 5.1 を使う)"
+  ]
+ ],
+ "history": [
+  [
+   "第 1.0 版",
+   "2026-10-25",
+   "初版"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的と範囲",
+     "blocks": [
+      {
+       "items": [
+        [
+         "目的",
+         "PC の電源投入から Windows のカーネル・セッション・サービス・SQL Server・アプリまでの起動と動作の仕組みを、ドット絵とクイズで学べるようにする。この PC の実測値を台詞に差し込み、実物で確かめられるようにする"
+        ],
+        [
+         "対象業務",
+         "個人の学習 (Windows の起動・デバイス・サービス・ミドルウェアの理解)"
+        ],
+        [
+         "利用者",
+         "1 台の Windows PC を使う個人。認証・利用者管理は無い"
+        ],
+        [
+         "範囲",
+         "10 ステージ 57 コマの解説・クイズ 30 問・用語 45 語・進み具合の保存・実機ラボ (調査 1 種・実験 5 種・9 タブ)・自動撮影"
+        ],
+        [
+         "対象外",
+         "管理者権限の要る情報 (Confirm-SecureBootUEFI・Diagnostics-Performance の起動時間イベント)、設定の変更、ネットワーク越しの情報取得"
+        ],
+        [
+         "前提",
+         ".NET 10 デスクトップランタイム。実機ラボは Windows PowerShell 5.1。SQL の項目は sqlcmd と .\\SQLEXPRESS"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "blocks": [
+      {
+       "diagram": "<svg xmlns='http://www.w3.org/2000/svg' width='660' height='316' viewBox='0 0 660 316' font-family='Yu Gothic UI' font-size='10.5'><rect x='4' y='10' width='652' height='66' rx='6' fill='#f3f7f5' stroke='#1b7a5a'/><text x='12' y='26' font-weight='bold' fill='#1b7a5a'>画面 (App)</text><rect x='140' y='18' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='200' y='41' text-anchor='middle'>GameForm</text><text x='200' y='53' text-anchor='middle'>(384×216 を整数倍)</text><rect x='268' y='18' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='327' y='35' text-anchor='middle'>Scenes</text><text x='327' y='47' text-anchor='middle'>(タイトル・マップ・ステージ</text><text x='327' y='59' text-anchor='middle'>クイズ・結果・ずかん・ラボ)</text><rect x='395' y='18' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='455' y='41' text-anchor='middle'>Art/StageArt</text><text x='455' y='53' text-anchor='middle'>(57 場面の描画)</text><rect x='522' y='18' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='582' y='41' text-anchor='middle'>Engine</text><text x='582' y='53' text-anchor='middle'>(PixelCanvas・Ui・Sfx)</text><rect x='4' y='84' width='652' height='66' rx='6' fill='#f3f7f5' stroke='#1b7a5a'/><text x='12' y='100' font-weight='bold' fill='#1b7a5a'>中核 (Core)</text><rect x='140' y='92' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='200' y='115' text-anchor='middle'>Content</text><text x='200' y='127' text-anchor='middle'>(StageCatalog・MachineFacts)</text><rect x='268' y='92' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='327' y='115' text-anchor='middle'>Game</text><text x='327' y='127' text-anchor='middle'>(GameProgress)</text><rect x='395' y='92' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='455' y='115' text-anchor='middle'>Knowledge</text><text x='455' y='127' text-anchor='middle'>(BootFacts)</text><rect x='522' y='92' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='582' y='115' text-anchor='middle'>Pixel</text><text x='582' y='127' text-anchor='middle'>(Palette・Sprites)</text><rect x='4' y='158' width='652' height='66' rx='6' fill='#f3f7f5' stroke='#1b7a5a'/><text x='12' y='174' font-weight='bold' fill='#1b7a5a'>実機ラボ (Core/Lab)</text><rect x='140' y='166' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='200' y='189' text-anchor='middle'>NativeProbe</text><text x='200' y='201' text-anchor='middle'>(P/Invoke)</text><rect x='268' y='166' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='327' y='189' text-anchor='middle'>PowerShellRunner</text><text x='327' y='201' text-anchor='middle'>(-EncodedCommand)</text><rect x='395' y='166' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='455' y='189' text-anchor='middle'>ProbeScript</text><text x='455' y='201' text-anchor='middle'>(診断・実験 5 種)</text><rect x='522' y='166' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='582' y='189' text-anchor='middle'>MachineSnapshot</text><text x='582' y='201' text-anchor='middle'>(machine.json・控え)</text><rect x='4' y='232' width='652' height='66' rx='6' fill='#f3f7f5' stroke='#1b7a5a'/><text x='12' y='248' font-weight='bold' fill='#1b7a5a'>外部</text><rect x='140' y='240' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='200' y='263' text-anchor='middle'>kernel32</text><text x='200' y='275' text-anchor='middle'>GetFirmwareType 等</text><rect x='268' y='240' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='327' y='263' text-anchor='middle'>cfgmgr32</text><text x='327' y='275' text-anchor='middle'>CM_* (デバイスツリー)</text><rect x='395' y='240' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='455' y='263' text-anchor='middle'>powershell.exe 5.1</text><text x='455' y='275' text-anchor='middle'>(CIM・イベント・sqlcmd)</text><rect x='522' y='240' width='120' height='50' rx='4' fill='#ffffff' stroke='#7b8794'/><text x='582' y='257' text-anchor='middle'>%APPDATA%\\</text><text x='582' y='269' text-anchor='middle'>WinBootQuest</text><text x='582' y='281' text-anchor='middle'>(progress・machine.json)</text></svg>",
+       "cap": "システム構成",
+       "desc": "WinForms の画面層が Core の台本・進み具合・知識データを使って描く。実機ラボは NativeProbe が Windows API を直接呼び、PowerShellRunner が読むだけのスクリプトを流し、結果を MachineSnapshot として machine.json に保存する。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "rows": [
+         [
+          "言語",
+          "C# (Nullable 有効・ImplicitUsings)"
+         ],
+         [
+          "フレームワーク",
+          ".NET 10。App は net10.0-windows (WinForms)、Core は net10.0"
+         ],
+         [
+          "外部パッケージ",
+          "なし (NuGet 不使用。テストも自前のランナー)"
+         ],
+         [
+          "描画",
+          "System.Drawing (GDI+)。ＭＳ ゴシックのアンチエイリアスなし描画でドット文字"
+         ],
+         [
+          "音",
+          "System.Media.SoundPlayer。矩形波の WAV をメモリ上で生成 (22,050Hz)"
+         ],
+         [
+          "JSON",
+          "System.Text.Json (インデント付き)"
+         ],
+         [
+          "Windows API",
+          "kernel32 (GetFirmwareType・EnumSystemFirmwareTables・GetSystemFirmwareTable)、cfgmgr32 (CM_Locate_DevNodeW・CM_Get_Child・CM_Get_Sibling・CM_Get_Device_IDW・CM_Get_DevNode_Registry_PropertyW・CM_Get_DevNode_Status)"
+         ],
+         [
+          "外部プロセス",
+          "Windows PowerShell 5.1 (powershell.exe)、その中から sqlcmd・dotnet・cmd/ping (実験 1)"
+         ],
+         [
+          "データベース",
+          "本アプリのデータベースは無い (SQL Server は調べる対象として読むだけ)"
+         ]
+        ],
+        "widths": [
+         "34mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "フォルダー構成",
+     "blocks": [
+      {
+       "code": "windows-boot-quest\n├ WinBootQuest.slnx\n├ 起動.cmd                dist が無ければ publish してから起動\n├ dist\\                   発行済みの実行ファイル (WinBootQuest.exe ほか)\n├ docs\\                   調査メモ.md・screenshots (72 枚)・本書\n├ src\\WinBootQuest.Core   UI に依存しない部分 (Content・Game・Knowledge・Lab・Pixel・Data)\n├ src\\WinBootQuest.App    WinForms (GameForm・Program・Shots・Engine・Scenes・Art)\n└ tests\\WinBootQuest.Tests  自前のテストランナー (47 件)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "機能",
+         "概要"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "タイトル",
+          "メニュー 4 項目、実機ラボの状態と総得点の表示"
+         ],
+         [
+          "F-02",
+          "ワールドマップ",
+          "10 ステージの選択・解放判定・★表示・用語ずかん/ラボへの移動"
+         ],
+         [
+          "F-03",
+          "ステージ再生",
+          "57 コマのアニメーションと台詞 (文字送り・自動再生・もどる)"
+         ],
+         [
+          "F-04",
+          "台詞の差し込み",
+          "台詞の {key} を MachineFacts の値 (55 キー) に置き換える"
+         ],
+         [
+          "F-05",
+          "クイズ",
+          "3 択 3 問・選択肢の並べ替え・選び直し・解説"
+         ],
+         [
+          "F-06",
+          "採点と記録",
+          "得点・★・最高点の更新、次ステージの解放、progress.json への保存"
+         ],
+         [
+          "F-07",
+          "用語ずかん",
+          "45 語。クリア済みステージの用語だけ表示"
+         ],
+         [
+          "F-08",
+          "API による調査",
+          "ファームウェアの種類・ACPI 表の一覧・SMBIOS の生データの分解・デバイスツリー全体・自プロセスの DLL"
+         ],
+         [
+          "F-09",
+          "PowerShell による調査",
+          "読むだけのスクリプトを -EncodedCommand で流し、key=value を集める (10〜30 秒)"
+         ],
+         [
+          "F-10",
+          "実験",
+          "5 種の実験スクリプトを流し、出力を保存する"
+         ],
+         [
+          "F-11",
+          "結果の保存と切替",
+          "調べた結果に切り替え (実験結果は引き継ぐ)、machine.json に保存"
+         ],
+         [
+          "F-12",
+          "ラボの表示",
+          "9 タブ (概要・ファーム・起動・デバイスの木・ドライバー・サービス・SQL・アプリ・実験)"
+         ],
+         [
+          "F-13",
+          "設定",
+          "消音・文字の速さ (保存)、全画面、操作説明"
+         ],
+         [
+          "F-14",
+          "画面保存",
+          "F12 で 3 倍の PNG をピクチャ\\WinBootQuest へ"
+         ],
+         [
+          "F-15",
+          "自動撮影",
+          "--shots で 72 画面を 2 倍 PNG に書き出す"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "34mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "処理概要",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "入力",
+         "処理",
+         "出力・例外"
+        ],
+        "rows": [
+         [
+          "F-02",
+          "キー・クリック",
+          "IsUnlocked(No) = No≤1 または前ステージがクリア済み",
+          "鍵なら Wrong 音で出発しない"
+         ],
+         [
+          "F-03",
+          "キー・時間",
+          "Typed = TextTime × TextSpeed。Next は未表示なら全文表示、表示済みなら次のコマ。同じ場面 ID なら ArtTime を引き継ぐ",
+          "最後のコマの次は QuizScene"
+         ],
+         [
+          "F-04",
+          "台詞の文字列",
+          "Placeholders() を 1 回だけ作って保持し、{key} を置換",
+          "取れない値は「(未取得)」"
+         ],
+         [
+          "F-06",
+          "各問の試行回数",
+          "Score = Σ(1 回→150, 2 回→50, 他 0)。Stars = 一発正解数×3÷問題数",
+          "最高点は下げない"
+         ],
+         [
+          "F-08",
+          "なし",
+          "GetFirmwareType、EnumSystemFirmwareTables('ACPI')→署名一覧、GetSystemFirmwareTable('RSMB')→SMBIOS、CM_Locate_DevNode から深さ優先 (最大 2,000 ノード)",
+          "API が失敗した項目は空"
+         ],
+         [
+          "F-09",
+          "なし",
+          "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand (UTF-16LE の Base64)。制限 120 秒",
+          "end=ok が無ければ「調べきれませんでした」で反映しない"
+         ],
+         [
+          "F-10",
+          "実験番号",
+          "実験スクリプトを制限 60 秒で実行し key=value の行を保存",
+          "時間切れは error=時間切れを付ける"
+         ],
+         [
+          "F-11",
+          "MachineSnapshot",
+          "控えでなければ前の実験結果を引き継いで置き換え、保存",
+          "保存失敗は無視"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "28mm",
+         "",
+         "40mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "クラス (ファイル)",
+         "役割"
+        ],
+        "rows": [
+         [
+          "SC-01",
+          "TitleScene (Scenes/TitleScene.cs)",
+          "タイトル・メニュー"
+         ],
+         [
+          "SC-02",
+          "MapScene (Scenes/MapScene.cs)",
+          "ワールドマップ"
+         ],
+         [
+          "SC-03",
+          "StageScene (Scenes/StageScene.cs)",
+          "ステージ本編"
+         ],
+         [
+          "SC-04",
+          "QuizScene (Scenes/QuizScene.cs)",
+          "クイズ"
+         ],
+         [
+          "SC-05",
+          "ResultScene (Scenes/ResultScene.cs)",
+          "結果"
+         ],
+         [
+          "SC-06",
+          "GlossaryScene (Scenes/GlossaryScene.cs)",
+          "用語ずかん"
+         ],
+         [
+          "SC-07",
+          "LabScene (Scenes/LabScene.cs)",
+          "実機ラボ 9 タブ"
+         ],
+         [
+          "SC-08",
+          "Ui.Help (Engine/Ui.cs)",
+          "操作説明の重ね表示"
+         ],
+         [
+          "-",
+          "GameForm (GameForm.cs)",
+          "唯一のウィンドウ。キー・マウスを現在の Scene に渡す"
+         ]
+        ],
+        "widths": [
+         "18mm",
+         "70mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "画面遷移は機能説明書の 2.2 と同じ。"
+      }
+     ]
+    },
+    {
+     "title": "描画の規則",
+     "blocks": [
+      {
+       "p": "画面はすべて 384×216 ピクセルの PixelCanvas (System.Drawing の Bitmap) に描き、GameForm がクライアント領域に収まる最大の整数倍で拡大して中央に描く (NearestNeighbor 補間・余白は黒)。初期のクライアントサイズは 3 倍の 1152×648。"
+      },
+      {
+       "items": [
+        [
+         "タイマー",
+         "System.Windows.Forms.Timer の Interval 15ms (約 60fps)。1 回の経過時間は最大 0.1 秒に切り詰めて Game.Update に渡す"
+        ],
+        [
+         "フェード",
+         "画面切替は Game.Go で、Fade を 0→1→0 (1 秒あたり 4) で動かし、網点 (Dither) で黒く覆う。自動撮影・テスト (Headless) ではフェードしない"
+        ],
+        [
+         "文字",
+         "ＭＳ ゴシックをアンチエイリアスなしで描くドット文字。Normal 12px (全角 12・半角 6 ドット)、Small 10px (全角 10・半角 5 ドット)。行の高さ 14 / 11"
+        ],
+        [
+         "折り返し",
+         "PixelCanvas.Wrap: 幅で折り返し、行頭禁則の句読点・閉じ括弧はぶら下げる。英数字の単語は途中で切らない (長すぎる単語だけ切る)。収まらない文字列は Ellipsis で … を付けて切る"
+        ],
+        [
+         "会話窓",
+         "Ui.Dialog: (4,150) から 376×64 の窓。本文の幅 356 ドット・最大 3 行。話し手の名札を窓の上に重ね、全文を出し終えたら ▼ を点滅"
+        ],
+        [
+         "見出し帯",
+         "Ui.Hud: 上端 13 ドットの黒帯と 1 ドットの色線。左に画面名、右に状態"
+        ],
+        [
+         "ドット絵",
+         "SpriteBank の文字列 (16 進 1 文字 = パレット番号、'.' と空白は透明) から作る。描画時に色の置き換え (remap) と左右反転ができる"
+        ]
+       ],
+       "head": "項目"
+      },
+      {
+       "table": {
+        "head": [
+         "画面",
+         "主な座標 (キャンバス座標)"
+        ],
+        "rows": [
+         [
+          "タイトル",
+          "メニュー窓 (110,76) 164×72、項目 y=84+15i、クリック判定 x 116〜270"
+         ],
+         [
+          "マップ",
+          "ステージの丸 10 個 (x 24〜358)、半径 7・クリック判定 ±10。下の窓 y≥150"
+         ],
+         [
+          "ステージ",
+          "アニメーション y 14〜146、会話窓 y 150"
+         ],
+         [
+          "クイズ",
+          "問題窓 (40,20) 340×40、選択肢 y=68+24i の 340×20"
+         ],
+         [
+          "用語ずかん",
+          "一覧 (4,18) 168×196・11 行、説明 (176,18) 204×196"
+         ],
+         [
+          "実機ラボ",
+          "タブ y 16 から (幅 380 で折り返し)、本文はタブの下から y 148 まで・1 行 10 ドット、状態 (2,150) 380×64"
+         ]
+        ],
+        "widths": [
+         "24mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "入力の検証規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "キー",
+         "Ctrl・Alt 付きは既定の処理に回し、それ以外はすべてゲームに渡す"
+        ],
+        [
+         "フェード中",
+         "フェード中のキー・クリックは無視する (F1・F11・F12・M・+/- を除く)"
+        ],
+        [
+         "クリック",
+         "表示領域の外は無視し、内側はキャンバス座標に変換して渡す"
+        ],
+        [
+         "範囲",
+         "マップの選択 0〜9、用語ずかん 0〜語数-1、スクロール 0〜(行数-表示行数)、文字速度 10〜120"
+        ],
+        [
+         "ラボの多重実行",
+         "実行中 (Busy) とオフライン (PowerShell 無し・自動撮影・テスト) では新しい実行を受け付けない"
+        ]
+       ],
+       "head": "規則"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "データベース",
+     "blocks": [
+      {
+       "p": "本アプリのデータベースは無い。保存データは JSON ファイル 2 つ (progress.json・machine.json)。台本・知識データはソースコードに、控えは埋め込みリソース (machine-snapshot.json) に持つ。SQL Server は調べる対象として sqlcmd で読むだけである。"
+      }
+     ]
+    },
+    {
+     "title": "progress.json (進み具合)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "型",
+         "既定",
+         "説明"
+        ],
+        "rows": [
+         [
+          "Stages",
+          "辞書 int → StageRecord",
+          "空",
+          "ステージ番号ごとの記録"
+         ],
+         [
+          "Stages[n].Cleared",
+          "bool",
+          "false",
+          "クリア済みか"
+         ],
+         [
+          "Stages[n].BestScore",
+          "int",
+          "0",
+          "最高点 (0〜450)"
+         ],
+         [
+          "Stages[n].BestCorrect",
+          "int",
+          "0",
+          "最高の一発正解数 (0〜3)"
+         ],
+         [
+          "Muted",
+          "bool",
+          "false",
+          "効果音を消す"
+         ],
+         [
+          "TextSpeed",
+          "int",
+          "40",
+          "文字/秒 (10〜120)"
+         ]
+        ],
+        "widths": [
+         "40mm",
+         "36mm",
+         "14mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "場所は %APPDATA%\\WinBootQuest\\progress.json。壊れていれば空で始める。"
+      }
+     ]
+    },
+    {
+     "title": "machine.json / machine-snapshot.json (この PC の調査結果)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "型",
+         "説明"
+        ],
+        "rows": [
+         [
+          "CapturedAt",
+          "DateTime",
+          "調べた時刻"
+         ],
+         [
+          "Note",
+          "string",
+          "控えの説明 (控えのみ)"
+         ],
+         [
+          "Values",
+          "辞書 string → string",
+          "PowerShell の診断の key=value (次節)"
+         ],
+         [
+          "Tree[]",
+          "DeviceNode の配列",
+          "デバイスツリー (Id・Name・Service・Class・Depth・Parent・Problem)。Enumerator は Id の \\ より前"
+         ],
+         [
+          "Acpi[]",
+          "string の配列",
+          "ACPI 表の署名 (同じ署名が複数あり得る)"
+         ],
+         [
+          "Smbios[]",
+          "SmbiosStructure の配列",
+          "Type・Handle・Strings"
+         ],
+         [
+          "Modules[]",
+          "string の配列",
+          "このゲームのプロセスの DLL・EXE (読み込み順)。起動のたびに自分のプロセスから読み直す"
+         ],
+         [
+          "Experiments",
+          "辞書 string → string[]",
+          "実験 ID → 出力の key=value 行"
+         ]
+        ],
+        "widths": [
+         "36mm",
+         "40mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "この PC の結果は %APPDATA%\\WinBootQuest\\machine.json。無い・壊れている・end=ok でないときは控え (2026-10-10 取得: 値 65 項目・デバイス 127・ACPI 28・SMBIOS 118・実験 5) を使う。控えは PNP ID の末尾の 16 進シリアルらしき部分を「(省略)」にし、SMBIOS の Type 1/2/3 の文字列は先頭 3 つだけ残している。"
+      }
+     ]
+    },
+    {
+     "title": "診断スクリプトの出力項目",
+     "blocks": [
+      {
+       "p": "1 行 1 項目の key=value (UTF-8)。値の改行は「 | 」に置き換える。管理者権限が要る項目は取れなければ空になる。"
+      },
+      {
+       "table": {
+        "head": [
+         "キー",
+         "取り方"
+        ],
+        "rows": [
+         [
+          "fw.type",
+          "環境変数 firmware_type (UEFI / Legacy)"
+         ],
+         [
+          "bios.vendor / bios.version / bios.date / smbios",
+          "Win32_BIOS の Manufacturer・SMBIOSBIOSVersion・ReleaseDate・SMBIOS の版"
+         ],
+         [
+          "board / hypervisor",
+          "Win32_BaseBoard の製造元と製品 / Win32_ComputerSystem.HypervisorPresent"
+         ],
+         [
+          "cpu.name / cpu.cores / cpu.threads / cpu.mhz / cpu.l2 / cpu.l3",
+          "Win32_Processor (先頭 1 個)"
+         ],
+         [
+          "mem.modules / mem.total",
+          "Win32_PhysicalMemory の 容量GB@速度MT/s:位置 / 物理メモリの合計 MB"
+         ],
+         [
+          "disks / disk.style / partitions / volumes",
+          "Win32_DiskDrive の モデル|接続|GB、Get-Disk の 番号:形式:バス、Get-Partition の ディスク-番号:種類:MB:文字、Win32_LogicalDisk (固定) の 文字FS:容量:空き"
+         ],
+         [
+          "os.caption / os.build / os.display / os.boot / os.procs",
+          "Win32_OperatingSystem とレジストリ CurrentVersion (ビルド.UBR・DisplayVersion)、最終起動時刻、プロセス数"
+         ],
+         [
+          "hiberboot / secureboot",
+          "レジストリ Session Manager\\Power の HiberbootEnabled / SecureBoot\\State の UEFISecureBootEnabled"
+         ],
+         [
+          "vbs.status / vbs.running",
+          "Win32_DeviceGuard の VirtualizationBasedSecurityStatus・SecurityServicesRunning"
+         ],
+         [
+          "kb.30・27・32・18・20・153 (と .time)",
+          "System ログの Microsoft-Windows-Kernel-Boot の各 ID の最新 1 件のイベントデータ (名前=値;…) と時刻。30 = ファームウェアの計測 (FPDT)、27 = 起動オプションと BootType、18 = 起動エントリ数"
+         ],
+         [
+          "kg.12 / ev.6005",
+          "Kernel-General 12 のデータと時刻 / イベント 6005 の時刻"
+         ],
+         [
+          "procs",
+          "System・Registry・smss・csrss・wininit・services・lsass・LsaIso・winlogon・fontdrvhost・dwm・userinit・explorer・MemCompression・sqlservr・sqlbrowser の PID,親,名前,セッション,作成時刻 (作成順)"
+         ],
+         [
+          "svchost",
+          "svchost のプロセス数"
+         ],
+         [
+          "svc.modes / svc.delayed / svc.running",
+          "Win32_Service の開始の種類別の数 / 遅延開始の数 / 動作中の数"
+         ],
+         [
+          "drv.modes / drv.running / drv.boot",
+          "Win32_SystemDriver の開始の種類別の数 / 動作中の数 / Boot で動作中の名前"
+         ],
+         [
+          "pnp.total / pnp.problem / pnp.classes / pnp.enums / pci",
+          "Win32_PnPEntity の数・問題ありの数・クラス上位 14・列挙子上位 10・PCI デバイスの 名前|VEN_&DEV_…|サービス"
+         ],
+         [
+          "net / listen",
+          "Get-NetAdapter -Physical の 名前|説明|速度|状態 / 待ち受け TCP ポートをプロセス名ごとに"
+         ],
+         [
+          "sql.services / sql.listen / sql.udp",
+          "MSSQL*・SQL* のサービスの 名前|状態|開始|遅延|PID / sqlservr の待ち受け TCP / UDP 1434 の持ち主"
+         ],
+         [
+          "sql.query",
+          "sqlcmd -S .\\SQLEXPRESS -E (Windows 認証・5 秒) で 起動時刻;版;エディション;tempdb 作成時刻;接続の経路/認証;DB 数"
+         ],
+         [
+          "dotnet",
+          "dotnet --list-runtimes の名前と版"
+         ],
+         [
+          "native.fw",
+          "API GetFirmwareType の結果 (PowerShell ではなくアプリ側で付ける)"
+         ],
+         [
+          "end",
+          "最後まで流れたら ok"
+         ]
+        ],
+        "widths": [
+         "56mm",
+         ""
+        ]
+       }
+      }
+     ],
+     "break": true
+    },
+    {
+     "title": "実験の出力項目",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "実験",
+         "キー"
+        ],
+        "rows": [
+         [
+          "child",
+          "self (PID,親,powershell)・proc (PID,親,名前,セッション) の繰り返し・exited"
+         ],
+         [
+          "sqlconn",
+          "port・shm (経路/認証/セッション,ms)・tcp (同)・error"
+         ],
+         [
+          "deps",
+          "dep (サービス|状態|依存先|依存元) × 4"
+         ],
+         [
+          "ports",
+          "port (ポート|プロセス|PID|サービス) 最大 24"
+         ],
+         [
+          "driver",
+          "drv (種類|名前|版|提供元|INF|署名) 最大 12"
+         ]
+        ],
+        "widths": [
+         "24mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "台本のデータ型 (Content/Models.cs)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "型",
+         "項目",
+         "説明"
+        ],
+        "rows": [
+         [
+          "Beat",
+          "Scene・Speaker・Text",
+          "1 コマ"
+         ],
+         [
+          "QuizQuestion",
+          "Question・Choices[]・Answer・Explanation",
+          "Answer は Choices の添字"
+         ],
+         [
+          "Term",
+          "Word・Description・Stage",
+          "用語ずかんの 1 語"
+         ],
+         [
+          "Stage",
+          "No・Title・MapName・Phase・Goal・Beats・Quiz・Terms",
+          "1 ステージ"
+         ],
+         [
+          "Phase",
+          "Hardware・Firmware・Loader・Kernel・UserMode・Middleware",
+          "地方 (表示名: ハード・ファーム・ローダー・カーネル・ユーザー・ミドル・アプリ)"
+         ]
+        ],
+        "widths": [
+         "28mm",
+         "60mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "台本は StageCatalog に 10 ステージ・57 コマ・30 問・45 語。話し手はピコ・CPU・UEFI・ブートマネージャー・カーネル・PnP マネージャー・SCM・SQL Server (名札の色が決まっている)。"
+      }
+     ]
+    },
+    {
+     "title": "差し込み値 (MachineFacts)",
+     "blocks": [
+      {
+       "p": "台詞の {key} に入る値。控えで計算した値を示す (mods.* は実行中のプロセスから読むため、--shots 実行時の値)。"
+      },
+      {
+       "table": {
+        "head": [
+         "キー",
+         "控えで差し込まれる値"
+        ],
+        "rows": [
+         [
+          "acpi.count",
+          "28"
+         ],
+         [
+          "bios",
+          "American Megatrends 5.27"
+         ],
+         [
+          "boot.entries",
+          "1"
+         ],
+         [
+          "boottype",
+          "0x0 (フルブート)"
+         ],
+         [
+          "child.names",
+          "cmd.exe・conhost.exe・PING.EXE"
+         ],
+         [
+          "cores",
+          "4"
+         ],
+         [
+          "cpu",
+          "Intel(R) N95"
+         ],
+         [
+          "csrss.ppid",
+          "736"
+         ],
+         [
+          "dep.sql",
+          "KEYISO"
+         ],
+         [
+          "dep.wmi",
+          "RPCSS"
+         ],
+         [
+          "disk.chain",
+          "KOWIN KAE2000A512NS87 → 標準 SATA AHCI コントローラー → PCI Express ルート コンプレックス"
+         ],
+         [
+          "disk.driver",
+          "storahci"
+         ],
+         [
+          "disk.model",
+          "KOWIN KAE2000A512NS87"
+         ],
+         [
+          "drv.boot",
+          "48"
+         ],
+         [
+          "drv.running",
+          "170"
+         ],
+         [
+          "drv.system",
+          "32"
+         ],
+         [
+          "esp",
+          "100"
+         ],
+         [
+          "faststartup",
+          "有効"
+         ],
+         [
+          "fw.ebs",
+          "7,675"
+         ],
+         [
+          "fw.load",
+          "6,311"
+         ],
+         [
+          "fw.reset",
+          "40"
+         ],
+         [
+          "loadopts",
+          "FLIGHTSIGNING NOEXECUTE=OPTIN HYPERVISORLAUNCHTYPE=AUTO NOVGA"
+         ],
+         [
+          "mem",
+          "16GB 2667MT/s"
+         ],
+         [
+          "mods.coreclr",
+          "20"
+         ],
+         [
+          "mods.count",
+          "58 (--shots 実行時。実行するプロセスで変わる)"
+         ],
+         [
+          "mods.hostfxr",
+          "18"
+         ],
+         [
+          "msr",
+          "16"
+         ],
+         [
+          "pci.count",
+          "15"
+         ],
+         [
+          "pnp.total",
+          "127"
+         ],
+         [
+          "secureboot",
+          "オフ"
+         ],
+         [
+          "smbios",
+          "3.5"
+         ],
+         [
+          "smbios.count",
+          "118"
+         ],
+         [
+          "sql.after",
+          "3 分 4 秒"
+         ],
+         [
+          "sql.mode",
+          "自動 (遅延開始)"
+         ],
+         [
+          "sql.port",
+          "60388"
+         ],
+         [
+          "sql.ppid",
+          "親 PID 716 = services.exe"
+         ],
+         [
+          "sql.shm",
+          "112ms"
+         ],
+         [
+          "sql.tcp",
+          "119ms"
+         ],
+         [
+          "sql.ver",
+          "16.0.1200.5"
+         ],
+         [
+          "style",
+          "GPT"
+         ],
+         [
+          "svc.auto",
+          "89"
+         ],
+         [
+          "svc.delayed",
+          "23"
+         ],
+         [
+          "svc.manual",
+          "199"
+         ],
+         [
+          "svc.running",
+          "110"
+         ],
+         [
+          "svchost",
+          "79"
+         ],
+         [
+          "t.explorer",
+          "27.3"
+         ],
+         [
+          "t.services",
+          "9.5"
+         ],
+         [
+          "t.smss",
+          "2.6"
+         ],
+         [
+          "t.system",
+          "2.5"
+         ],
+         [
+          "t.wininit",
+          "9.4"
+         ],
+         [
+          "tempdb.after",
+          "SQL Server の起動から 1.9 秒 後"
+         ],
+         [
+          "tpm",
+          "あった"
+         ],
+         [
+          "tree.depth",
+          "8"
+         ],
+         [
+          "vbs",
+          "動いていた"
+         ],
+         [
+          "wsl.ports",
+          "80・3000・5432・5433・8080・10050・10051"
+         ]
+        ],
+        "widths": [
+         "40mm",
+         ""
+        ]
+       }
+      }
+     ],
+     "break": true
+    },
+    {
+     "title": "知識データ (Knowledge/BootFacts.cs)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "データ",
+         "内容"
+        ],
+        "rows": [
+         [
+          "AtxTiming",
+          "T1 200ms 未満・T2 0.2〜20ms・T3 PWR_OK の遅れ 100〜250ms・T4 10ms 未満・T5 11ms 超 (Intel ATX3 電源設計ガイド)"
+         ],
+         [
+          "UefiPhases",
+          "SEC・PEI・DXE・BDS・TSL・RT とその役割"
+         ],
+         [
+          "SecureBootCerts",
+          "KEK CA 2011 (2026-06-24)・UEFI CA 2011 (2026-06-27)・Windows Production PCA 2011 (2026-10-19) と後継"
+         ],
+         [
+          "Pcrs",
+          "PCR 0・1・2・4・5・7 の意味"
+         ],
+         [
+          "StartTypes",
+          "0 BOOT_START〜4 DISABLED"
+         ],
+         [
+          "WindowsPhases",
+          "PreBoot → bootmgfw.efi → winload.efi → ntoskrnl.exe"
+         ],
+         [
+          "ProcessRoles",
+          "System・smss・csrss・wininit・services・lsass・LsaIso・winlogon など 14 の役割"
+         ],
+         [
+          "PciVendors",
+          "8086・10EC・1022・10DE・144D・1414・15B7・1AF4"
+         ],
+         [
+          "AcpiTables",
+          "FACP・APIC・MCFG・DMAR・IVRS・HPET・SSDT・DSDT・FPDT・TPM2・BGRT・MSDM・WSMT・UEFI・DBG2・DBGP・LPIT・NHLT・PHAT・FIDT の意味"
+         ],
+         [
+          "Windows11",
+          "26H2 (26300)・26H1 (28000)・25H2 (26200)・24H2 (26100) の公開日"
+         ],
+         [
+          "*Source",
+          "出典 URL (画面には出さず、docs/調査メモ.md にも同じ内容)"
+         ]
+        ],
+        "widths": [
+         "34mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "パレットと効果音",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "番号",
+         "名前",
+         "色 (ARGB)"
+        ],
+        "rows": [
+         [
+          "0",
+          "Black",
+          "#000000"
+         ],
+         [
+          "1",
+          "Navy",
+          "#1D2B53"
+         ],
+         [
+          "2",
+          "Plum",
+          "#7E2553"
+         ],
+         [
+          "3",
+          "Forest",
+          "#008751"
+         ],
+         [
+          "4",
+          "Brown",
+          "#AB5236"
+         ],
+         [
+          "5",
+          "Slate",
+          "#5F574F"
+         ],
+         [
+          "6",
+          "Silver",
+          "#C2C3C7"
+         ],
+         [
+          "7",
+          "White",
+          "#FFF1E8"
+         ],
+         [
+          "8",
+          "Red",
+          "#FF004D"
+         ],
+         [
+          "9",
+          "Orange",
+          "#FFA300"
+         ],
+         [
+          "a",
+          "Yellow",
+          "#FFEC27"
+         ],
+         [
+          "b",
+          "Green",
+          "#00E436"
+         ],
+         [
+          "c",
+          "Sky",
+          "#29ADFF"
+         ],
+         [
+          "d",
+          "Lavender",
+          "#83769C"
+         ],
+         [
+          "e",
+          "Pink",
+          "#FF77A8"
+         ],
+         [
+          "f",
+          "Peach",
+          "#FFCCAA"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "30mm",
+         ""
+        ]
+       }
+      },
+      {
+       "table": {
+        "head": [
+         "音",
+         "波形",
+         "鳴る場面"
+        ],
+        "rows": [
+         [
+          "Blip",
+          "880Hz 0.03 秒",
+          "台詞を 4 文字出すごと・コマ送り・クイズの次の問題"
+         ],
+         [
+          "Select",
+          "660Hz 0.04 秒",
+          "カーソル移動・タブ切替・1 コマもどる・自動再生の切替"
+         ],
+         [
+          "Confirm",
+          "784→1046Hz",
+          "決定・ステージ出発・診断/実験の開始・画面保存の成功"
+         ],
+         [
+          "Correct",
+          "784→988→1318Hz",
+          "クイズ正解・診断/実験の完了"
+         ],
+         [
+          "Wrong",
+          "196→147Hz",
+          "クイズ不正解・鍵の掛かったステージ・画面保存の失敗"
+         ],
+         [
+          "Clear",
+          "523→659→784→1046Hz",
+          "結果画面 (ステージクリア)"
+         ]
+        ],
+        "widths": [
+         "24mm",
+         "40mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "ドット絵 (SpriteBank) は 31 枚 (psu・bolt・rom・key・penguin・penguin2・chip・ram・disk・shield・cube・ghost・hero・hero2・hakase・robot・person・box・file・db・pc・gear・cloud・stamp・coin・lock・bank・star・tree・house・app)。ピコは robot を色置換 (6c51) して描く。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "コマンドライン",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "コマンド",
+         "動作"
+        ],
+        "rows": [
+         [
+          "WinBootQuest.exe",
+          "通常起動"
+         ],
+         [
+          "WinBootQuest.exe --shots <フォルダー>",
+          "控え (DLL は実行中のプロセスから) と仮の進み具合で 72 画面を 2 倍 PNG に書き出して終了。この PC は調べない"
+         ],
+         [
+          "dotnet run --project tests\\WinBootQuest.Tests",
+          "全テスト (47 件)"
+         ],
+         [
+          "… -- --filter <文字列>",
+          "名前に文字列を含むテストだけ"
+         ],
+         [
+          "… -- --capture <リポジトリのルート>",
+          "この PC を調べ実験も全部流し、伏せ字をかけて src\\WinBootQuest.Core\\Data\\machine-snapshot.json を作り直す"
+         ],
+         [
+          "… -- --make-icon <パス>",
+          "アイコンを書き出す"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "Windows API",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "API",
+         "用途"
+        ],
+        "rows": [
+         [
+          "GetFirmwareType (kernel32)",
+          "UEFI か従来 BIOS か"
+         ],
+         [
+          "EnumSystemFirmwareTables('ACPI')",
+          "ACPI 表の署名一覧 (DSDT は FACP から指されるので一覧に出ない)"
+         ],
+         [
+          "GetSystemFirmwareTable('RSMB')",
+          "SMBIOS の生データ (先頭 8 バイトはヘッダー)。構造は [種類][長さ][ハンドル 2][本体] + NUL 区切りの文字列 + NUL NUL"
+         ],
+         [
+          "CM_Locate_DevNodeW / CM_Get_Child / CM_Get_Sibling",
+          "根 (HTREE\\ROOT\\0) から深さ優先でデバイスツリーを読む"
+         ],
+         [
+          "CM_Get_Device_IDW / CM_Get_DevNode_Registry_PropertyW / CM_Get_DevNode_Status",
+          "デバイス ID・名前 (FRIENDLYNAME → DEVICEDESC)・サービス・クラス・問題コード"
+         ],
+         [
+          "Process.GetCurrentProcess().Modules",
+          "自プロセスの DLL・EXE (読み込み順)"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "PowerShell と外部コマンド",
+     "blocks": [
+      {
+       "items": [
+        [
+         "powershell.exe",
+         "-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand。一時ファイルは作らない。出力は UTF-8 ([Console]::OutputEncoding を設定)。診断 120 秒・実験 60 秒の制限で、時間切れはプロセスツリーごと終了"
+        ],
+        [
+         "使うコマンドレット",
+         "Get-CimInstance (Win32_BIOS・BaseBoard・ComputerSystem・Processor・PhysicalMemory・DiskDrive・LogicalDisk・OperatingSystem・Process・Service・SystemDriver・PnPEntity・PnPSignedDriver・DeviceGuard)、Get-ItemProperty (レジストリ)、Get-WinEvent、Get-Process、Get-Disk、Get-Partition、Get-NetAdapter、Get-NetTCPConnection、Get-NetUDPEndpoint、Get-Service、Start-Process (実験 1)"
+        ],
+        [
+         "sqlcmd",
+         "-S .\\SQLEXPRESS または tcp:127.0.0.1,ポート、-E (Windows 認証)・-C・-l 5。読み取りの SELECT だけ"
+        ],
+        [
+         "ネットワーク",
+         "使わない (実験 2 の TCP 接続は同じ PC の 127.0.0.1)"
+        ],
+        [
+         "ファイル",
+         "%APPDATA%\\WinBootQuest (progress.json・machine.json)、ピクチャ\\WinBootQuest (F12)"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様",
+   "sections": [
+    {
+     "title": "調査結果の読み取り (MachineSnapshot)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "ParseValues",
+         "最初の = より前 (空白を含まないもの) をキーにする"
+        ],
+        [
+         "FirmwareTimes",
+         "kb.30 の ResetEndStart・LoadOSImageStart・StartOSImageStart・ExitBootServicesEntry・ExitBootServicesExit (ミリ秒)"
+        ],
+        [
+         "LoadOptions / BootType",
+         "kb.27 の LoadOptions と BootType (0 フルブート・1 高速スタートアップ・2 休止からの再開、とされる)"
+        ],
+        [
+         "BootProcesses",
+         "procs を PID,親,名前,セッション,作成時刻で読み、SecondsAfterBoot = 作成時刻 − os.boot"
+        ],
+        [
+         "Counts",
+         "「Manual:199 Auto:89」の形を辞書に (サービス・ドライバー・PnP)"
+        ],
+        [
+         "Partitions / Listeners / SqlServices / SqlQuery",
+         "それぞれの区切り文字で分解。SqlPort は sql.listen の最初のポート、TempdbCreated は sql.query の 4 番目"
+        ],
+        [
+         "DiskPath ほか",
+         "Class が DiskDrive (Net かつ PCI・Display・MEDIA/HIDClass かつ USB/HID) の最初のノードから Parent をたどって根まで (最大 32 段)"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "差し込み値の作り方 (主なもの)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "tpm",
+         "ACPI に TPM2、または SMBIOS に Type 43 があれば「あった」"
+        ],
+        [
+         "secureboot / vbs",
+         "レジストリ値 1/0 → オン/オフ、無ければ不明。VBS は 2 動作中・1 有効だが未動作・0 無効"
+        ],
+        [
+         "style / esp / msr",
+         "disk.style の GPT/MBR、System・Reserved パーティションの MB"
+        ],
+        [
+         "disk.chain / disk.driver",
+         "ディスクから根への道の先頭 3 段を「 → 」でつなぐ / 2 段目のサービス名"
+        ],
+        [
+         "t.*",
+         "System・smss・wininit・services・explorer が起動から何秒で生まれたか"
+        ],
+        [
+         "sql.after / tempdb.after",
+         "SQL Server の起動時刻 − OS の起動時刻、tempdb 作成 − SQL 起動 (「3 分 4 秒」「1.9 秒」の形)"
+        ],
+        [
+         "sql.ppid",
+         "sqlservr.exe の親 PID。services.exe と一致すれば「= services.exe」"
+        ],
+        [
+         "wsl.ports",
+         "wslrelay が待ち受けるポート (無ければ「(この PC では見つからなかった)」)"
+        ],
+        [
+         "mods.*",
+         "DLL の数と hostfxr.dll・coreclr.dll の読み込み順"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "ゲームの規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "解放",
+         "STAGE 1 は最初から、それ以降は前のステージをクリアすると選べる"
+        ],
+        [
+         "採点",
+         "1 回目で正解 150 点、2 回目 50 点、3 回目 0 点。★ = 一発正解数 × 3 ÷ 問題数"
+        ],
+        [
+         "記録",
+         "Cleared=true、BestScore と BestCorrect は大きい方を残す。結果画面を開いた時点で保存"
+        ],
+        [
+         "自動再生",
+         "全文表示後 2.6 秒で次へ"
+        ],
+        [
+         "ラボの切替",
+         "調べ直すと結果を置き換える。この PC の結果からの調べ直しでは、前の実験結果を引き継ぐ"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "性能・信頼性・セキュリティ",
+     "blocks": [
+      {
+       "items": [
+        [
+         "性能",
+         "約 60fps で描画。デバイスツリーは cfgmgr32 を直接呼んで数ミリ秒 (Get-PnpDeviceProperty を使わない)。PowerShell の診断は 10〜30 秒で、別スレッドで行い結果を ConcurrentQueue で描画スレッドに戻す"
+        ],
+        [
+         "読むだけ",
+         "診断は設定やファイルを書き換えない (テストで確認)。実験 1 だけ cmd と ping を一時的に起動する"
+        ],
+        [
+         "権限",
+         "管理者権限は不要。取れない項目は空・「不明」として表示する"
+        ],
+        [
+         "秘密情報",
+         "パスワードは扱わない (SQL Server へは Windows 認証)。控えは機器のシリアルらしき部分を伏せる (テストで確認)"
+        ],
+        [
+         "エラー処理",
+         "保存データの読み書き失敗は握りつぶして続行。PowerShell の時間切れはプロセスを終了。値の欠けは「(未取得)」で描き、例外にしない"
+        ],
+        [
+         "ログ",
+         "ログファイルは出さない"
+        ]
+       ],
+       "head": "観点"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "保存先",
+         "既定",
+         "変え方"
+        ],
+        "rows": [
+         [
+          "消音",
+          "progress.json Muted",
+          "false",
+          "M キー"
+         ],
+         [
+          "文字の速さ",
+          "progress.json TextSpeed",
+          "40 文字/秒",
+          "+ / - (10〜120)"
+         ],
+         [
+          "全画面",
+          "保存しない",
+          "ウィンドウ",
+          "F11"
+         ],
+         [
+          "SQL Server のインスタンス",
+          "スクリプトに固定",
+          ".\\SQLEXPRESS",
+          "変更不可"
+         ],
+         [
+          "保存先",
+          "固定",
+          "%APPDATA%\\WinBootQuest・ピクチャ\\WinBootQuest",
+          "変更不可"
+         ]
+        ],
+        "widths": [
+         "34mm",
+         "40mm",
+         "40mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "設定ファイル・接続文字列は無い (sqlcmd は Windows 認証)。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "手順",
+     "blocks": [
+      {
+       "items": [
+        [
+         "ビルド",
+         "dotnet build WinBootQuest.slnx"
+        ],
+        [
+         "発行",
+         "dotnet publish src\\WinBootQuest.App -c Release -o dist (起動.cmd が dist の無いときに自動で行う)"
+        ],
+        [
+         "起動",
+         "起動.cmd またはデスクトップのショートカット「ブートクエスト Windows 編」"
+        ],
+        [
+         "控えの作り直し",
+         "dotnet run --project tests\\WinBootQuest.Tests -- --capture ."
+        ],
+        [
+         "画面の書き出し",
+         "dist\\WinBootQuest.exe --shots <フォルダー>"
+        ],
+        [
+         "バックアップ",
+         "%APPDATA%\\WinBootQuest の 2 ファイル"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストの種類と件数",
+     "blocks": [
+      {
+       "p": "自前のテストランナー (tests/WinBootQuest.Tests、[Test] 属性の static メソッドを反射で実行) で 47 件。実行は dotnet run --project tests\\WinBootQuest.Tests。「実機で…」の 3 件はこの PC で Windows API・診断スクリプト・実験 1 を本当に流す結合テストである。"
+      },
+      {
+       "table": {
+        "head": [
+         "クラス (件数)",
+         "テスト名"
+        ],
+        "rows": [
+         [
+          "AppTests (18)",
+          "すべての台詞が会話窓3行に収まる_控え / _空の控え、クイズと用語が枠に収まる、台本の場面と描画関数が一対一、控えのデータで全場面を描ける、データが空でも全場面を描ける、台詞は1回目で全文2回目で次へ、最後のコマの次はクイズ_クイズの後は結果、マップは10ステージで鍵のかかった所には入れない、タイトルから各画面へ、図鑑の全項目を描ける、ラボの全タブを描ける_控えでも空でも、デバイスの木のタブは全ノードを並べる、調べ直すと控えから切り替わり実験は残る、実機でWindowsのAPIから読める、実機で診断スクリプトが最後まで流れる、実機で子プロセスの親子関係、自動撮影で全画面を保存する"
+         ],
+         [
+          "CoreTests (29)",
+          "ステージは1から10まで連番、地方は電源から順に進む、各ステージに5コマ以上とクイズ3問と用語がある、クイズの正解番号と選択肢、用語と場面名は重複しない、話し手は決まった顔ぶれ、控えでも空でも差し込みがすべて解決される、空の控えでは未取得と出る、控えの差し込み値、秒の書き方、控えは完全で中身がある、控えに機器のシリアルを残さない、ファームウェアの時刻と起動オプション、プロセスとパーティションとSQL、数の集計とPCI、出力の読み取り、デバイスの道は根まで、保存して読み戻せる、伏せ字、SMBIOSの生データを分解する、表の名前を整数に、起動の種類は0から4、UEFIの段階とPCR、セキュアブート証明書の期限は2026年、ACPI表の意味、診断スクリプトは読むだけ、PowerShellへの渡し方はUTF16のBase64、採点と星と解放、ドット絵はすべて読める"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "blocks": [
+      {
+       "ul": [
+        "管理者権限なしで取れる範囲だけを扱う。Secure Boot はレジストリの値で、正式な確認ではない。BootType の意味は Microsoft の文書が無く有志資料による (台詞では「とされる」と書く)。",
+        "SQL Server の項目は .\\SQLEXPRESS (名前付きインスタンス) と sqlcmd を前提にしている。",
+        "ラボの本文は 1 行を幅で … 切りする。",
+        "ステージの途中経過は保存しない。",
+        "STAGE 10 の DLL の数と順番は、実行しているプロセス (通常起動か --shots か) で変わる。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "既知の課題 (コードから確認したもの)",
+     "blocks": [
+      {
+       "ul": [
+        "診断スクリプトの出力に「=」を含まない行や空白入りのキーは捨てられる。",
+        "クイズの選択肢の並びは TickCount を種にするため毎回変わる (自動撮影では固定)。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ソースファイル一覧",
+   "sections": [
+    {
+     "title": "ファイルごとの役割",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "rows": [
+         [
+          "src/WinBootQuest.App/Art/StageArt.S1.cs",
+          "380",
+          "STAGE 1〜3 の描画"
+         ],
+         [
+          "src/WinBootQuest.App/Art/StageArt.S4.cs",
+          "346",
+          "STAGE 4〜6 の描画"
+         ],
+         [
+          "src/WinBootQuest.App/Art/StageArt.S7.cs",
+          "440",
+          "STAGE 7〜10 の描画"
+         ],
+         [
+          "src/WinBootQuest.App/Art/StageArt.cs",
+          "170",
+          "場面 ID → 描画関数の表と共通部品"
+         ],
+         [
+          "src/WinBootQuest.App/Engine/Game.cs",
+          "146",
+          "Scene の基底と Game (画面切替・フェード・調査結果の反映)"
+         ],
+         [
+          "src/WinBootQuest.App/Engine/PixelCanvas.cs",
+          "411",
+          "384×216 のキャンバスと描画部品・文字の折り返し"
+         ],
+         [
+          "src/WinBootQuest.App/Engine/Sfx.cs",
+          "96",
+          "効果音の生成と再生"
+         ],
+         [
+          "src/WinBootQuest.App/Engine/Ui.cs",
+          "107",
+          "会話窓・見出し帯・カーソル・★・操作説明"
+         ],
+         [
+          "src/WinBootQuest.App/GameForm.cs",
+          "200",
+          "ウィンドウ・拡大描画・キー/マウス・全画面・画面保存"
+         ],
+         [
+          "src/WinBootQuest.App/Program.cs",
+          "36",
+          "起動・--shots の処理 (DLL は自プロセスから)"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/GlossaryScene.cs",
+          "109",
+          "用語ずかん"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/LabScene.cs",
+          "296",
+          "実機ラボ (9 タブ・調査・実験)"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/MapScene.cs",
+          "171",
+          "ワールドマップ"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/QuizScene.cs",
+          "178",
+          "クイズ"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/ResultScene.cs",
+          "74",
+          "結果"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/StageScene.cs",
+          "136",
+          "ステージ本編"
+         ],
+         [
+          "src/WinBootQuest.App/Scenes/TitleScene.cs",
+          "122",
+          "タイトル"
+         ],
+         [
+          "src/WinBootQuest.App/Shots.cs",
+          "71",
+          "自動撮影 (72 画面)"
+         ],
+         [
+          "src/WinBootQuest.App/WinBootQuest.App.csproj",
+          "20",
+          "WinForms アプリのプロジェクト (Version 1.0.0・アイコン)"
+         ],
+         [
+          "src/WinBootQuest.Core/Content/MachineFacts.cs",
+          "138",
+          "差し込み値の計算"
+         ],
+         [
+          "src/WinBootQuest.Core/Content/Models.cs",
+          "49",
+          "台本のデータ型"
+         ],
+         [
+          "src/WinBootQuest.Core/Content/StageCatalog.cs",
+          "322",
+          "10 ステージの台本・クイズ・用語"
+         ],
+         [
+          "src/WinBootQuest.Core/Data/machine-snapshot.json",
+          "2411",
+          "作者の PC の控え"
+         ],
+         [
+          "src/WinBootQuest.Core/Game/GameProgress.cs",
+          "96",
+          "進み具合と採点・保存"
+         ],
+         [
+          "src/WinBootQuest.Core/Knowledge/BootFacts.cs",
+          "151",
+          "調査した事実と出典"
+         ],
+         [
+          "src/WinBootQuest.Core/Lab/MachineSnapshot.cs",
+          "252",
+          "調査結果一式・読み取り・保存/読込・調査と実験の実行"
+         ],
+         [
+          "src/WinBootQuest.Core/Lab/NativeProbe.cs",
+          "238",
+          "Windows API による調査 (ファームウェア表・SMBIOS・cfgmgr32・DLL)"
+         ],
+         [
+          "src/WinBootQuest.Core/Lab/PowerShellRunner.cs",
+          "59",
+          "PowerShell 5.1 の実行"
+         ],
+         [
+          "src/WinBootQuest.Core/Lab/ProbeScript.cs",
+          "141",
+          "診断スクリプトと実験 5 種"
+         ],
+         [
+          "src/WinBootQuest.Core/Pixel/Sprites.cs",
+          "446",
+          "パレットとドット絵"
+         ],
+         [
+          "src/WinBootQuest.Core/WinBootQuest.Core.csproj",
+          "14",
+          "中核ライブラリ (控えを埋め込みリソースに)"
+         ],
+         [
+          "tests/WinBootQuest.Tests/AppTests.cs",
+          "309",
+          "画面・描画・結合のテスト (18)"
+         ],
+         [
+          "tests/WinBootQuest.Tests/CoreTests.cs",
+          "352",
+          "台本・読み取り・控えのテスト (29)"
+         ],
+         [
+          "tests/WinBootQuest.Tests/IconMaker.cs",
+          "71",
+          "アイコンの生成"
+         ],
+         [
+          "tests/WinBootQuest.Tests/Program.cs",
+          "65",
+          "テストの起動・--capture・伏せ字 (Sanitizer)・--make-icon"
+         ],
+         [
+          "tests/WinBootQuest.Tests/TestRunner.cs",
+          "86",
+          "自前のテストランナーと Assert"
+         ],
+         [
+          "tests/WinBootQuest.Tests/WinBootQuest.Tests.csproj",
+          "17",
+          "テストランナーのプロジェクト"
+         ]
+        ],
+        "widths": [
+         "78mm",
+         "13mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "appendix": true
+  },
+  {
+   "title": "メッセージ一覧",
+   "sections": [
+    {
+     "title": "画面に出る主なメッセージ",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面",
+         "メッセージ",
+         "条件"
+        ],
+        "rows": [
+         [
+          "マップ",
+          "前のステージをクリアすると進めます",
+          "鍵の掛かったステージを選んだ"
+         ],
+         [
+          "マップ",
+          "Enter で出発 / 最高点 n",
+          "未クリア / クリア済み"
+         ],
+         [
+          "クイズ",
+          "↑↓ で選んで Enter。数字キー 1〜3 でも答えられるぞ。",
+          "未回答"
+         ],
+         [
+          "クイズ",
+          "ざんねん… もう一度えらんでみよう。",
+          "誤答"
+         ],
+         [
+          "クイズ",
+          "せいかい!  / せいかい  + 解説",
+          "一発正解 / 2 回目以降で正解"
+         ],
+         [
+          "結果",
+          "次は STAGE n『名前』。Enter でマップへ。",
+          "STAGE 1〜9"
+         ],
+         [
+          "用語ずかん",
+          "この用語は STAGE n をクリアすると読めるようになる",
+          "未クリアの用語"
+         ],
+         [
+          "ラボ",
+          "機能説明書 9.4 の各表示",
+          "調査・実験の状態"
+         ]
+        ],
+        "widths": [
+         "22mm",
+         "80mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "appendix": true
+  }
+ ]
+}
